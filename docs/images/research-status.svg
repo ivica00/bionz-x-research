@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="2244" viewBox="0 0 920 2244" role="img" aria-labelledby="title desc">
-<title id="title">Knowledge Map Coverage — 2026-12-04 | E9559</title>
+<title id="title">Knowledge Map Coverage — 2026-12-04 | E9565</title>
 <desc id="desc">Knowledge-map coverage of firmware inventories, generated from docs/map/sources and docs/map/inventories.toml. It counts items the map describes, graded by the strongest current claim; this is not a firmware compatibility percentage.</desc>
 <rect width="920" height="2244" rx="16" fill="#0d1117" />
 <g>
 <text x="24" y="38" fill="#f0f6fc" font-size="21" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Knowledge Map Coverage</text>
 <text x="24" y="54" fill="#9da7b3" font-size="9" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">generated from docs/map · share of each firmware inventory that the knowledge map describes</text>
 <rect x="760.82" y="22" width="135.18" height="22" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1" />
-<text x="887" y="38" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-12-04 | E9559</text>
+<text x="887" y="38" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-12-04 | E9565</text>
 <rect x="24" y="68" width="192.878" height="26" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1" />
 <rect x="94.92" y="68" width="121.958" height="26" rx="5" fill="#8957e5" />
 <text x="33" y="85" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">map areas</text>
@@ -14,11 +14,11 @@
 <rect x="224.878" y="68" width="187.469" height="26" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1" />
 <rect x="278.158" y="68" width="134.189" height="26" rx="5" fill="#2ea043" />
 <text x="233.878" y="85" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">claims</text>
-<text x="287.158" y="85" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2847 · 85 retracted</text>
+<text x="287.158" y="85" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2853 · 85 retracted</text>
 <rect x="420.347" y="68" width="223.69" height="26" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1" />
 <rect x="485.387" y="68" width="158.65" height="26" rx="5" fill="#1f6feb" />
 <text x="429.347" y="85" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">evidence</text>
-<text x="494.387" y="85" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2437 indexed · 367 deep</text>
+<text x="494.387" y="85" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2443 indexed · 367 deep</text>
 <rect x="652.037" y="68" width="89.3904" height="26" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1" />
 <rect x="711.197" y="68" width="30.2304" height="26" rx="5" fill="#d29922" />
 <text x="661.037" y="85" fill="#c9d1d9" font-size="10.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">hazards</text>
@@ -109,7 +109,7 @@
 <text x="40" y="870" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">QEMU sony-a6400 machine</text>
 <text x="434" y="870" fill="#8b949e" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">83/1200 · 1067/11</text>
 <text x="40" y="890" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">QEMU sony-a6700 machine</text>
-<text x="434" y="890" fill="#8b949e" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">65/308 · 474/24</text>
+<text x="434" y="890" fill="#8b949e" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">65/314 · 480/24</text>
 <text x="40" y="910" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">QEMU sony-a7c machine</text>
 <text x="434" y="910" fill="#8b949e" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2/2 · 5/0</text>
 <text x="40" y="930" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Storage, SD card and backup service</text>
@@ -123,17 +123,17 @@
 <text x="40" y="1010" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Wi-Fi and remote control</text>
 <text x="434" y="1010" fill="#8b949e" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">0/18 · 11/1</text>
 <text x="40" y="1032" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Evidence records indexed by an area</text>
-<text x="434" y="1032" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2437 / 2437 · 100.0%</text>
+<text x="434" y="1032" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2443 / 2443 · 100.0%</text>
 <rect x="40" y="1038" width="394" height="6" rx="3" fill="#21262d" />
 <rect x="40" y="1038" width="394" height="6" rx="3" fill="#1f6feb" />
 <text x="40" y="1064" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Evidence records cited by curated claims</text>
-<text x="434" y="1064" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2258 / 2437 · 92.7%</text>
+<text x="434" y="1064" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2264 / 2443 · 92.7%</text>
 <rect x="40" y="1070" width="394" height="6" rx="3" fill="#21262d" />
-<rect x="40" y="1070" width="365.06" height="6" rx="3" fill="#8957e5" />
+<rect x="40" y="1070" width="365.131" height="6" rx="3" fill="#8957e5" />
 <text x="40" y="1096" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Evidence records deep-reviewed (read in full)</text>
-<text x="434" y="1096" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">367 / 2437 · 15.1%</text>
+<text x="434" y="1096" fill="#f0f6fc" font-size="9" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">367 / 2443 · 15.0%</text>
 <rect x="40" y="1102" width="394" height="6" rx="3" fill="#21262d" />
-<rect x="40" y="1102" width="59.3344" height="6" rx="3" fill="#2ea043" />
+<rect x="40" y="1102" width="59.1887" height="6" rx="3" fill="#2ea043" />
 <text x="486" y="609" fill="#f0f6fc" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">F01  Synthetic NAND parity with a real body</text>
 <text x="486" y="623" fill="#f0883e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">open · a6000-emulator</text>
 <text x="486" y="645" fill="#f0f6fc" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">F01  Remaining ILCE-6400A flash boundary</text>
@@ -229,6 +229,6 @@
 <rect x="382.72" y="2175" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="1" />
 <text x="398.72" y="2184" fill="#c9d1d9" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">not yet mapped</text>
 <text x="24" y="2206" fill="#9da7b3" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Counts what the knowledge map describes, not an overall firmware compatibility percentage.</text>
-<text x="24" y="2222" fill="#9da7b3" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">All 2437 evidence records are indexed; claims summarise them and the records stay authoritative.</text>
+<text x="24" y="2222" fill="#9da7b3" font-size="9.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">All 2443 evidence records are indexed; claims summarise them and the records stay authoritative.</text>
 </g>
 </svg>

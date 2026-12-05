@@ -270,6 +270,18 @@ records = [
   "E9558",
   # E9559 (static, CP census local-model batch): 48 PIPE single-field setter functions DECODED, Unicorn-verified (claim C8868).
   "E9559",
+  # E9560 (static, CP census local-model batch): 35 STOR accessor part 1 functions DECODED, Unicorn-verified (claim C8869).
+  "E9560",
+  # E9561 (static, CP census local-model batch): 35 STOR accessor part 2 functions DECODED, Unicorn-verified (claim C8870).
+  "E9561",
+  # E9562 (static, CP census local-model batch): 35 VPH accessor functions DECODED, Unicorn-verified (claim C8871).
+  "E9562",
+  # E9563 (static, CP census local-model batch): 11 AIF and SCU accessor functions DECODED, Unicorn-verified (claim C8872).
+  "E9563",
+  # E9564 (static, CP census local-model batch): 30 struct-field and mixed accessor functions DECODED, Unicorn-verified (claim C8873).
+  "E9564",
+  # E9565 (static, CP census local-model batch): 55 read-only field accessor functions DECODED, Unicorn-verified (claim C8874).
+  "E9565",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -4492,3 +4504,45 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9559 [O, verifier PASS 48/48, Unicorn trace]: 48 PIPE single-field setters (0x00b7ebce..0x00b8493e) on 0xF5410014, 0xF5410A2C, 0xF5411000-0xF5411104, 0xF5411400-0xF5411408 and 0xF5412014-0xF5412044 each set one traced field from arg0 (mostly one bit := arg0 bit 0; also [21:0], [10:8], [6:4], [3:0], [31:24], [31:28] and a clear-low-byte-then-OR form), keep the rest, read back and issue dsb sy; 0x00b8493e writes the constant 0x3ff."
 evidence = ["E9559"]
+
+[[claim]]
+id = "C8869"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9560 [O, verifier PASS 35/35, Unicorn trace]: 35 STOR accessor part 1 accessor functions (0x007955b2..0x00795ce6; registers 0xf4804200..0xf49300ec) DECODED with traced store fields per function (table in E9560)."
+evidence = ["E9560"]
+
+[[claim]]
+id = "C8870"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9561 [O, verifier PASS 35/35, Unicorn trace]: 35 STOR accessor part 2 accessor functions (0x00795d0a..0x00970836; registers 0xf4800800..0xf4804230) DECODED with traced store fields per function (table in E9561)."
+evidence = ["E9561"]
+
+[[claim]]
+id = "C8871"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9562 [O, verifier PASS 35/35, Unicorn trace]: 35 VPH accessor accessor functions (0x00b9b220..0x00ba4b64; registers 0xf42a0028..0xf42a0dd8) DECODED with traced store fields per function (table in E9562)."
+evidence = ["E9562"]
+
+[[claim]]
+id = "C8872"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9563 [O, verifier PASS 11/11, Unicorn trace]: 11 AIF and SCU accessor accessor functions (0x00798b14..0x00bef6bc; registers 0xf1388f4c..0xf35a0004) DECODED with traced store fields per function (table in E9563)."
+evidence = ["E9563"]
+
+[[claim]]
+id = "C8873"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9564 [O, verifier PASS 30/30, Unicorn trace]: 30 struct-field and mixed accessor accessor functions (0x00285f28..0x00b830b6; registers 0xf1388f4c..0xf5410a84) DECODED with traced store fields per function (table in E9564)."
+evidence = ["E9564"]
+
+[[claim]]
+id = "C8874"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9565 [O, verifier PASS 55/55, Unicorn trace]: 55 read-only field accessor accessor functions (0x00b7c0a2..0x00bef6dc; registers 0xf1388f58..0xf5412044) DECODED with traced store fields per function (table in E9565)."
+evidence = ["E9565"]

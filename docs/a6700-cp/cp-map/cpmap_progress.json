@@ -5,15 +5,15 @@
       "functions": 2310,
       "id": "VPH",
       "intids": 14,
-      "maturity_pct": 58.94097755917285,
+      "maturity_pct": 59.36059022440486,
       "milestone": "P1",
       "pages": 31,
       "phase": 1,
       "registers": 897,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 3153,
-        "LOCATED": 99
+        "DECODED": 3192,
+        "LOCATED": 60
       },
       "tasks": 0,
       "title": "VPH / VFXMIX / DPL display"
@@ -59,15 +59,15 @@
       "functions": 1122,
       "id": "PIPE",
       "intids": 1,
-      "maturity_pct": 36.59950402975856,
+      "maturity_pct": 38.24860508369542,
       "milestone": "P1",
       "pages": 3,
       "phase": 1,
       "registers": 485,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 533,
-        "LOCATED": 1079
+        "DECODED": 609,
+        "LOCATED": 1003
       },
       "tasks": 1,
       "title": "cp-pipe pipeline block"
@@ -95,15 +95,15 @@
       "functions": 52,
       "id": "SCU",
       "intids": 0,
-      "maturity_pct": 51.422764227642354,
+      "maturity_pct": 52.276422764227725,
       "milestone": "P1",
       "pages": 6,
       "phase": 1,
       "registers": 59,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 92,
-        "LOCATED": 29,
+        "DECODED": 95,
+        "LOCATED": 26,
         "UNMAPPED": 1
       },
       "tasks": 0,
@@ -148,7 +148,7 @@
       "functions": 159,
       "id": "AIF",
       "intids": 29,
-      "maturity_pct": 43.23355817875255,
+      "maturity_pct": 43.617200674536726,
       "milestone": "P1",
       "pages": 52,
       "phase": 1,
@@ -156,8 +156,8 @@
       "states": {
         "CONTRACT": 1,
         "CONTRACT (needs-runtime)": 3,
-        "DECODED": 611,
-        "LOCATED": 571
+        "DECODED": 624,
+        "LOCATED": 558
       },
       "tasks": 0,
       "title": "AIF/AIC, TDL & DMA"
@@ -167,14 +167,14 @@
       "functions": 245,
       "id": "STOR",
       "intids": 0,
-      "maturity_pct": 46.233333333333206,
+      "maturity_pct": 50.31666666666667,
       "milestone": "P1",
       "pages": 15,
       "phase": 1,
       "registers": 339,
       "states": {
-        "DECODED": 364,
-        "LOCATED": 236
+        "DECODED": 434,
+        "LOCATED": 166
       },
       "tasks": 0,
       "title": "Storage: HS block, OSPI & Adam"
@@ -258,30 +258,30 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 51.49304708465235,
+      "maturity_pct": 53.20931934617914,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 38.98016997167134
+          "maturity_pct": 52.96033994334252
         },
         "ghidra": {
           "count": 1864,
-          "maturity_pct": 54.7988197424906
+          "maturity_pct": 55.38090128755493
         },
         "sweep": {
           "count": 1882,
-          "maturity_pct": 50.56588735387989
+          "maturity_pct": 51.105207226356015
         }
       },
       "states": {
-        "DECODED": 3092,
-        "LOCATED": 1002,
+        "DECODED": 3293,
+        "LOCATED": 801,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 357,
-        "unverified": 3737
+        "PASS": 558,
+        "unverified": 3536
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.05550401022245
+  "overall_pct": 41.31294484945147
 }
