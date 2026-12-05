@@ -173,6 +173,15 @@ def _claim_interface0(stack, device, events: list[dict]) -> None:
         device.set_configuration()
     except Exception as exc:  # noqa: BLE001 - recorded, non-fatal if already configured
         events.append({"t": _utc_now(), "event": f"set_configuration: {exc!r}"})
+    # macOS/Linux: the OS mass-storage driver owns interface 0 until it is detached.
+    try:
+        if device.is_kernel_driver_active(0):
+            device.detach_kernel_driver(0)
+            events.append({"t": _utc_now(), "event": "kernel_driver_detached"})
+    except (NotImplementedError, AttributeError):
+        pass
+    except Exception as exc:  # noqa: BLE001 - recorded; claim_interface reports the real failure
+        events.append({"t": _utc_now(), "event": f"detach_kernel_driver: {exc!r}"})
     stack["usb_util"].claim_interface(device, 0)
 
 
