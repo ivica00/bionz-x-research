@@ -129,6 +129,36 @@ class WifiSyncScriptTest(unittest.TestCase):
         self.assertIn(values["width"], ("20", "40", "80"))
         self.assertEqual(values["standby"], "low")
 
+    def test_every_documented_key_is_within_what_the_mod_reads(self) -> None:
+        """The mod reads WS_CFG_MAX - 1 bytes of the card's wifisync.cfg: a key
+        documented past them (set or commented out) could never take effect.
+        Before, ble_prov sat at byte 2,083 of a 2,095-byte file."""
+        import re
+
+        header = (MOD / "wifisync_core.h").read_text(encoding="utf-8")
+        cfg_max = int(re.search(r"#define WS_CFG_MAX\s+(\d+)u", header).group(1))
+        readable = cfg_max - 1
+        data = CFG.read_bytes()
+        core = (MOD / "wifisync_core.c").read_text(encoding="utf-8")
+        pin = (MOD / "wifisync_pin.c").read_text(encoding="utf-8")
+        keys = {}
+        pos = 0
+        for line in data.splitlines(keepends=True):
+            pos += len(line)
+            m = re.match(rb"^#?([a-z_0-9]+)=", line)
+            if m:
+                keys[m.group(1).decode()] = pos
+        for key in ("mode", "sta_ssid", "sta_psk", "ble_prov", "ssid", "psk", "pin_read", "wl_reg_on"):
+            self.assertIn(key, keys)
+        for key, end in keys.items():
+            with self.subTest(key=key):
+                self.assertLessEqual(end, readable, f"{key}= ends at byte {end}, the mod reads {readable}")
+                # And the mod knows the key (wl_reg_on= is read by the pin scan).
+                self.assertTrue(f'"{key}"' in core or f'"{key}"' in pin or f'"{key}="' in pin, key)
+        # BLE provisioning is off unless the owner turns it on. A Windows
+        # checkout may turn the file's line ends into CRLF.
+        self.assertRegex(data, re.compile(rb"^#ble_prov=0\r?$", re.M))
+
 
 class WifiSyncAdapterLifecycleTest(unittest.TestCase):
     """No suite executes wifisync_mod.c (raw ARM syscalls), so the ON gate is
@@ -156,6 +186,22 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         # The flag is raised before the clone, so an OFF/ON pressed before the
         # new thread has run still sees it.
         self.assertLess(on.index("WS_STATE->worker_running = 1;"), on.index("ml_clone(ws_worker"))
+
+    def test_ble_is_gated_and_torn_down_on_abort(self) -> None:
+        # BLE provisioning starts only through ws_ble_prov_allowed() (ble_prov=1
+        # and a pair validated on a real camera), and every ON that gives up
+        # after starting it (on_abort) unregisters it and gives Sony's GATT
+        # callback back, as OFF does.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        start = text[text.index("static void ble_prov_start(const ws_config *cfg)"):]
+        start = start[:start.index("resolve_so_sym(")]
+        self.assertIn("ws_ble_prov_allowed(cfg->ble_prov, WS_STATE->trust.trust)", start)
+        abort = text[text.index("static void on_abort(void)"):]
+        abort = abort[:abort.index("\n}\n")]
+        self.assertIn("ble_prov_stop();", abort)
+        on = text[text.index("void ws_on(int on)"):]
+        off = on[on.index("if (!on) {"):on.index('platform_log("mod_off", 0);')]
+        self.assertIn("ble_prov_stop();", off)
 
     def test_worker_closes_the_listener_it_was_started_with(self) -> None:
         text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
