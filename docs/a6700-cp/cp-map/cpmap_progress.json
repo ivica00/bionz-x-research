@@ -5,15 +5,15 @@
       "functions": 2310,
       "id": "VPH",
       "intids": 14,
-      "maturity_pct": 58.94097755917285,
+      "maturity_pct": 59.317553027970796,
       "milestone": "P1",
       "pages": 31,
       "phase": 1,
       "registers": 897,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 3153,
-        "LOCATED": 99
+        "DECODED": 3188,
+        "LOCATED": 64
       },
       "tasks": 0,
       "title": "VPH / VFXMIX / DPL display"
@@ -167,14 +167,14 @@
       "functions": 245,
       "id": "STOR",
       "intids": 0,
-      "maturity_pct": 46.233333333333206,
+      "maturity_pct": 50.31666666666667,
       "milestone": "P1",
       "pages": 15,
       "phase": 1,
       "registers": 339,
       "states": {
-        "DECODED": 364,
-        "LOCATED": 236
+        "DECODED": 434,
+        "LOCATED": 166
       },
       "tasks": 0,
       "title": "Storage: HS block, OSPI & Adam"
@@ -258,11 +258,11 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 51.49304708465235,
+      "maturity_pct": 52.38960722127083,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 38.98016997167134
+          "maturity_pct": 49.39093484419244
         },
         "ghidra": {
           "count": 1864,
@@ -274,14 +274,14 @@
         }
       },
       "states": {
-        "DECODED": 3092,
-        "LOCATED": 1002,
+        "DECODED": 3197,
+        "LOCATED": 897,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 357,
-        "unverified": 3737
+        "PASS": 462,
+        "unverified": 3632
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.05550401022245
+  "overall_pct": 41.18998803071522
 }

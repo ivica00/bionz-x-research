@@ -221,17 +221,17 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-04",
     latest=EvidenceRef(
-        evidence_id="E9559",
-        path="docs/evidence/9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
+        evidence_id="E9562",
+        path="docs/evidence/9562-a6700-cp-static-census-local-model-batch-7-vph-accessor-unicorn-verified.md",
         date="2026-12-04",
-        title="ILCE-6700 CP static census: local-model batch 4 decodes 48 PIPE single-field setter functions, verified by an independent Unicorn trace",
+        title="ILCE-6700 CP static census: local-model batch 7 decodes 35 VPH accessor functions, verified by an independent Unicorn trace",
         demonstrated=(
             "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
             "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
             "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
             "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
             "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
-            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.06 % (E9520-E9526, E9556-E9559)."
+            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.19 % (E9520-E9526, E9556-E9562)."
         ),
         boundary=(
             "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
