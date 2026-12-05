@@ -6,16 +6,20 @@
 area = "qemu-a7c"
 title = "QEMU sony-a7c machine"
 scope = """
-The QEMU sony-a7c board for the ILCE-7C (CXD90045, four Cortex-A5) in emulators/qemu-a7c:
-live-view CamCore sequencing and ParamSet in av-cam, the S-Ele Refresh limit and its forced
-exception, the 0xF3040110 DRO/RCRAW stop-and-wait, IIF0 SGC3 (0xF3120410), VPH and front-end
-AIF busy bits, the SG raster clock, and Mod Loader v2 core loading on this machine."""
-evidence_span = "E9317-E9318"
-reviewed = "2026-12-02"
-deep_reviewed = ["E9317:ilce-7c", "E9318:ilce-7c"]
+The QEMU sony-a7c board for the ILCE-7C (CXD90045, four Cortex-A5) in emulators/qemu-a7c and
+emulators/qemu-a6400 (sony-a7c profile): live-view CamCore sequencing and ParamSet in av-cam,
+the S-Ele Refresh limit and its forced exception, the 0xF3040110 DRO/RCRAW stop-and-wait,
+IIF0 SGC3 (0xF3120410), VPH and front-end AIF busy bits, the SG raster clock, FW 2.03 bringup
+(fe_xram, PCIe SD card-detect, cakey_latch), and Mod Loader v2 core loading on this machine."""
+evidence_span = "E0828, E9317-E9318"
+reviewed = "2026-12-04"
+deep_reviewed = ["E0828:ilce-7c", "E9317:ilce-7c", "E9318:ilce-7c"]
 records = [
+  "E0828:ilce-7c",
   "E9317:ilce-7c",
   "E9318:ilce-7c",
+  "notes/ilce-7c-fw200-serviceshell-telemetry.md",
+  "notes/ilce-7c-fw200-usb-and-sd-ground-truth.md",
 ]
 
 [[entity]]
@@ -23,7 +27,7 @@ id = "qemu.a7c-board"
 kind = "tool"
 name = "QEMU sony-a7c board"
 aliases = ["sony-a7c", "qemu-a7c", "ILCE-7C"]
-summary = "QEMU machine for the ILCE-7C in emulators/qemu-a7c, derived from sony-a6400 (same CXD90045 family), with a web panel, Mod Loader v2 support and a lowest-priority unmodelled catch-all."
+summary = "QEMU machine for the ILCE-7C in emulators/qemu-a7c and as a SonyBodyProfile in emulators/qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c (256 MiB RAM1, 43.157 MHz SG clock, 2 ms VPH AIF busy, fe_xram, a7c rear controls, PCIe SD card-detect)."
 
 [[entity]]
 id = "a7c.s-ele-refresh-limit"
@@ -54,11 +58,18 @@ aliases = ["0xF3441300", "AIF59", "0xF3002280", "0xF3002400", "0xF3002480", "0x6
 summary = "pbl_aif_set_func refuses a channel whose +0x00 bit 0 is set (0x639fa1a8 -> 0x639f8c68); CamCore ParamSet then fails with 0x2206 (unit 0x2200)."
 
 [[entity]]
+id = "a7c.fe-xram"
+kind = "address"
+name = "sony-a7c.fe_xram (0xFE220000..0xFEFFFFFF)"
+aliases = ["0xFE5F5450", "0xFE220000", "0x63daea30"]
+summary = "Priority -1 RAM region behind unmodelled addresses in 0xFE220000..0xFEFFFFFF so FW 2.03 0xFE5F5450 pointer writes read back instead of returning 0 (avoids liro-kliro_65 fault at 0x63daea30)."
+
+[[entity]]
 id = "mod.loader-v2-a7c"
 kind = "module"
 name = "Mod Loader v2 a7c target"
-aliases = ["MLV2_FLUSH_CPU_MASK", "MLV2_MENU_REFRESH_OFF", "ml_flush_all"]
-summary = "mlv2 --target a7c on the sony-a7c machine: core.bin load and Mods submenus."
+aliases = ["MLV2_FLUSH_CPU_MASK", "MLV2_MENU_REFRESH_OFF", "ml_flush_all", "verify_fw203_view", "verify_fw203_libobj"]
+summary = "mlv2 --target a7c on the sony-a7c machine: core.bin load and Mods submenus; FW 2.03 offsets verified in a7c_layout.py (FW203_MENU_REFRESH_OFF 0x801688)."
 
 [[claim]]
 id = "C1"
@@ -92,13 +103,35 @@ evidence = ["E9317:ilce-7c"]
 id = "C5"
 entities = ["mod.loader-v2-a7c", "a7c.f304-stop-wait"]
 status = "verified-offline"
-text = "Mod Loader v2 core load hung the UI on the A7C because ml_flush_all pinned the thread to CPU 2, where av-cam's 0xF3040110 wait spun; MLV2_FLUSH_CPU_MASK 0x3 keeps the flush on CPUs 0-1, and submenus use the list relayout MLV2_MENU_REFRESH_OFF 0x7fada8. QEMU only."
-evidence = ["E9318:ilce-7c"]
+text = "Mod Loader v2 core load hung the UI on the A7C because ml_flush_all pinned the thread to CPU 2, where av-cam's 0xF3040110 wait spun; MLV2_FLUSH_CPU_MASK 0x3 keeps the flush on CPUs 0-1, and submenus use the list relayout MLV2_MENU_REFRESH_OFF 0x7fada8 (FW 2.00) or 0x801688 (FW 2.03). QEMU only."
+evidence = ["E9318:ilce-7c", "E0828:ilce-7c"]
+
+[[claim]]
+id = "C6"
+entities = ["qemu.a7c-board", "a7c.fe-xram"]
+status = "verified-offline"
+text = "On ILCE-7C FW 2.03 in QEMU 11.1.3 (-M sony-a7c, preserving all -M sony-a6400 defaults), mapping sony-a7c.fe_xram (0xFE220000..0xFEFFFFFF, priority -1) eliminates the 41.9 s liro-kliro_65 page domain fault at 0x63daea30, allowing clean boot to im.elf, double-buffered OSD ([VPH] ch53), [VPH] ch51 YUV liveview bars after wizard dismissal, and FAT32 pcie-sd0 mount (mmca10: p1) with Sony AVF_INFO/PRIVATE/M4ROOT DB creation."
+evidence = ["E0828:ilce-7c"]
+
+[[claim]]
+id = "C7"
+entities = ["qemu.a7c-board"]
+status = "open"
+text = "After [VPH] ch51 liveview starts on FW 2.03, the OSD settles to a minimal P badge and shooting-mode UI keys (m/p/f/up/5) produce no screendump change despite active slot-A polling (tx21=190 in 8 s), blocking MENU -> Shooting -> Drive Mode, Format, Playback, and PC Remote menu enablement; still/movie capture produce no output, WATCHDOG=0 is needed past 123 s, and LOADVM faults at 0x6377ad8a."
+evidence = ["E0828:ilce-7c"]
 
 [[frontier]]
 id = "F1"
 title = "Source of the 'Camera Error' dialog after live view on sony-a7c"
 state = "open"
 entities = ["qemu.a7c-board"]
-next = "Break on the error-dialog request; rerun with A7C_SGC3=0, A7C_VPH_AIF_BUSY_US=0 and A7C_SG_CLOCK_HZ=36000000 one at a time; then MENU -> Shooting -> Drive Mode (goal: BRK Focus in the A6700 position)."
+next = "Break on the error-dialog request; rerun with A7C_SGC3=0, A7C_VPH_AIF_BUSY_US=0 and A7C_SG_CLOCK_HZ=36000000 one at a time."
 evidence = ["E9317:ilce-7c"]
+
+[[frontier]]
+id = "F2"
+title = "Post-ch51 shooting-mode UI key handling, capture pipelines, and MLV2_TARGET_A7C_203 on FW 2.03"
+state = "open"
+entities = ["qemu.a7c-board", "mod.loader-v2-a7c"]
+next = "Trace why shooting-mode UI keys are ignored after ch51 liveview starts (blocking MENU -> Shooting -> Drive Mode, Format, Playback, PC Remote), investigate still/XAVC S blanking, and wire MLV2_TARGET_A7C_203 (0x801688) in mlv2."
+evidence = ["E0828:ilce-7c"]

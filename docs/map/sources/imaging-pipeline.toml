@@ -128,7 +128,7 @@ records = [
   "E5006",
   "E9105",
   "E1888",
-  "E1890",
+  "E1890:dual-axis",
   "E1891",
   "E1892",
   "E1893",
@@ -1768,7 +1768,7 @@ id = "C66"
 entities = ["img.aligned-rectangles"]
 status = "verified-offline"
 text = "A complete native geometry helper aligns two origins to multiples of four and their adjusted extents to multiples of sixteen. The 48 returns reproduce 528 ordered output stores."
-evidence = ["E1890"]
+evidence = ["E1890:dual-axis"]
 
 [[claim]]
 id = "C67"

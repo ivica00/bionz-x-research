@@ -4,7 +4,7 @@
 
 - **Scope:** Camera menu tree, WidgetSystem, original selection/activation, resource and sprite captures, menu .uxc containers, the touch prototypes up to the live MTF2 touch mod, the event ids that physical buttons, command dials and touch push to the UI, and the menu language setting (backup 0x01070076, libObj LkmLanguage).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 64 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 65 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -80,6 +80,7 @@ Current knowledge:
 - **C07** `OFFLINE` PAS_MenuListTab's vtable and object layout (tab/row/page widget arrays) give the offline touch baseline and a full main-menu touch prototype. ([E0516](../evidence/0516-main-menu-touch-architecture-and-gaps.md), [E0517](../evidence/0517-pas-menulisttab-widgets-tabs-and-enter-action.md), [E0518](../evidence/0518-full-menu-touch-prototype-and-tab-page-bindings.md))
 - **C09** `OFFLINE` The Mods tab icon comes from a uxd image container; Mod Loader OK-key routing on tab 7 was diagnosed. ([E0522](../evidence/0522-mods-tab-icon-and-uxd-image-container.md), [E0523](../evidence/0523-mod-loader-ok-routing-diagnostics.md))
 - **C17** `OFFLINE` On ILCE-6400 2.00, the camera layout factory at 0x3AA6DC binds eight Movie REC _169 IDs to converters. viewmovierecpatch.uxc contains the left and right Fn IDs. The MovieRecView widget-update path uses isPanelAspect16_9 for widget positioning. Layout selection by panel setting remains open. ([E9377](../evidence/9377-viewunified2-v2b-movie-rec-and-hlg.md))
+- **C29** `OFFLINE` On ILCE-6400 2.00, the ACT_HLG consumers gate on FeatureManager+0x131 == 4, compare gamma against 0xE, call the GEN_Icon image helper and setDispState, test getRecViewFromDial(false) against mask 0x00180080 (bits 7, 19, 20), and accept backup gamma bytes 13..16; the MovieRecView bodies dispatch on [this+0x1D8] through TBB tables, store 0x2F576C at [this+0x3E4], and call isPanelAspect16_9 for positioning. The eight layout constructors share the 10,656 B exidx row 0x3A7D24, so the layout ABI remains LOCATED. ([E9558](../evidence/9558-viewunified2-v2b-hlg-moviereview-decompile.md))
 
 ### <a id="mod-mtf2-touch"></a>MTF2 full-menu touch mod
 
@@ -145,7 +146,7 @@ Current knowledge:
 
 Related: [ViewSettingMenu and .uxc menu containers](#ui-uxc-menu)
 
-## Record index (64 files)
+## Record index (65 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -212,6 +213,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9377](../evidence/9377-viewunified2-v2b-movie-rec-and-hlg.md) | 2026-12-03 | ILCE-6400 Movie REC layout bindings and HLG diagnostics |  |  |
 | [E9400](../evidence/9400-viewunified2-v2a-display-device-control.md) | 2026-12-04 | viewUnified2.so V2A: CmnViewDisplayDeviceControl singleton, LCD/EVF toggle, EVF popup status, concurrent HDMI/USB mode management |  |  |
 | [E9401](../evidence/9401-viewunified2-batch-export-disassembly.md) | 2026-12-05 | viewUnified2.so batch export disassembly: 1,941 exports promoted across all 10 shards |  |  |
+| [E9558](../evidence/9558-viewunified2-v2b-hlg-moviereview-decompile.md) | 2026-12-04 | viewUnified2 V2B: ACT_HLG and MovieRecView bodies decompiled |  | Correction to E9377: `0x50CEEC` is **not** a `.ARM.exidx` row start. The row |
 | [README.md](../evidence/external-a6400-key-codes-retail-200/README.md) | 2026-12-04 | External receipt: ILCE-6400 retail FW 2.00 (`8.2.5.7`) key, dial and touch event ids |  |  |
 | [README.md](../evidence/external-camera-ui-language-retail-200/README.md) | 2026-12-05 | External receipt: camera UI language on ILCE-6400 FW 2.00 (`8.2.5.7`, `8.2.6.0`) and ILCE-6400A 1.01 (`8.2.7.6`) |  |  |
 | [a6400-menu-inventory.md](../evidence/notes/a6400-menu-inventory.md) |  | Inventory of All Original Sony a6400 (ILCE-6400) Menu Items and Their Functions |  | 3. **Distortion Comp.:** Geometric lens distortion correction (Auto / Off). |

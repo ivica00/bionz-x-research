@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 83 of 1200 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 83 of 1201 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1260,7 +1260,7 @@ Current knowledge:
 - **C8869** `OPEN` Why the ILCE-7RM4A 1.13 movie needs a lens, audio I/O and the PL330 is not established. The PL330 (0xF0030000) is driven only by kernel module dma330 (channel 2 via DBGINST, events 2 and 4 enabled, event 2 = IRQ 117 in the model); the client driver is not identified. Without PL330 the ADF stop sequence (ZNR_EE off, SA close, Idle Start) never runs. Without a lens or audio I/O, av-cam logs int_BONOBO_start_Handler #0 stop and BONOBO jitter NG and never sends SDF pin data; without audio the MIC_DLY_V delay lines are missing. ([E0827](../evidence/0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md))
 - **C8870** `OFFLINE` run.sh RECIPE=ilce_7rm4a sets, unless the caller already set them, every option E0812-E0827 found necessary for the ILCE-7RM4A 1.13 boot, both card slots, stills, movie and playback (refused unless manifest.json names body ilce_7rm4a); PCIE_SD0/PCIE_SD1 put a card image in a slot at start. Two runs (rc1, rc2, E0825 build) with only this switch each wrote DSC00001.JPG (9504 x 6336), C0001.MP4 (1920 x 1080, 60 video packets, no decode error with PyAV/FFmpeg), C0001M01.XML and the thumbnail, browsed both in playback, and logged no Oops. ([E0828](../evidence/0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md))
 
-## Record index (1200 files)
+## Record index (1201 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1539,6 +1539,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1887](../evidence/1887-avcam-gamma-table-interpolation-helpers.md) |  | Gamma table interpolation and signed division |  | The corrected 58,144-row index attributes all four distinct prologues to |
 | [E1888](../evidence/1888-avcam-yc-reference-and-target-records.md) |  | YC reference, target and count fields |  |  |
 | [E1889](../evidence/1889-avcam-lens-label-lookup-and-copy.md) |  | Native lookup and copy of the T4.5 lens label |  | Use Python and Unicorn 2.1.4. For membership, use Capstone 5.0.7 and a corrected identity-matched SQLite project index with xrefs. Save the two Python blocks below as `verify.py` and `membership.py`, then set `PACKET` to |
+| [E1890](../evidence/1890-avcam-1a-abi-spec-ready-replays.md) |  | `av-cam.bin` Shard 1A ABI Unicorn Replays (`vector-0/1/4`, `irq-delivery`, `boot-handshake`, `dma-coherency`, `task-abi`) |  |  |
 | [E1890](../evidence/1890-avcam-dual-axis-rectangle-conversion.md) |  | Dual-axis rectangle alignment |  | repository root, run with Capstone 5.0.7 and the corrected index: |
 | [E1891](../evidence/1891-avcam-split-picture-strip-counts.md) |  | Still-image split-copy sizing |  | The source is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index used here has SHA-256 `c441291 / The original setup before the E1863 reporters starts with `mov r3,r0` and a literal load at `0x639f56e8` and `0x639f5710`. The next instructions save the untouched incoming r1 at `0x639f56f0` and `0x639f5718`, respective |
 | [E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md) |  | Subject counts, square regions and color ranges |  |  |

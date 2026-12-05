@@ -2541,5 +2541,52 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
             self.assertEqual([m["filename"] for m in sd_plan["to_remove"]], ["MovieFilmSims.mod"])
 
 
+class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
+    def test_fuji_mods_present_and_verified_in_catalog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp), target_id="ilce_6400")
+            by_id = {m["id"]: m for m in cat["runtime_mods"]}
+            for mod_id, fname, expected_status in (
+                ("film_simulations", "FilmSimulations.mod", "verified"),
+                ("film_post", "FilmPost.mod", "usable"),
+            ):
+                self.assertIn(mod_id, by_id)
+                entry = by_id[mod_id]
+                self.assertEqual(entry["filename"], fname)
+                self.assertTrue(entry["available"], f"{mod_id} should be available on disk")
+                self.assertTrue(entry["requires_ack"])
+                self.assertEqual(entry["status"], expected_status)
+
+    def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
+        from src.a6400.mod_manager import webview_runtime
+
+        with mock.patch.object(webview_runtime.sys, "platform", "darwin"), \
+                tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(webview_runtime.desktop_runtime_available(base=Path(tmp)))
+            fake_wv = mock.Mock()
+            fake_wv.settings = {}
+            prep = webview_runtime.prepare_webview(fake_wv, Path(tmp), base=Path(tmp))
+            self.assertNotIn("gui", prep["start_kwargs"])
+
+    def test_install_pyusb_libusb_backend_falls_back_to_libusb_package(self) -> None:
+        import types
+
+        from src.a6400.mod_manager import tools_bundle
+
+        fake_libusb1 = types.SimpleNamespace(get_backend=lambda find_library=None: None)
+        fake_backend = types.SimpleNamespace(__path__=[], libusb1=fake_libusb1)
+        fake_pkg = types.SimpleNamespace(get_libusb1_backend=lambda: "pkg-backend")
+        modules = {
+            "usb": types.SimpleNamespace(__path__=[], backend=fake_backend),
+            "usb.backend": fake_backend,
+            "usb.backend.libusb1": fake_libusb1,
+            "libusb_package": fake_pkg,
+        }
+        with mock.patch.dict("sys.modules", modules), \
+                mock.patch.object(tools_bundle, "_PYUSB_BACKEND_PATCHED", False):
+            self.assertTrue(tools_bundle.install_pyusb_libusb_backend())
+            self.assertEqual(fake_libusb1.get_backend(), "pkg-backend")
+
+
 if __name__ == "__main__":
     unittest.main()

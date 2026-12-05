@@ -61,6 +61,7 @@ SUBMICRO_RX = (0x034433A4, 0x03443524)
 #: scan of its own image found it there, so the entry is a separate claim, not an alias.
 SUBMICRO_RX_BY_BODY = {
     "ilce_6400": SUBMICRO_RX,
+    "ilce_7c": (0x034433A4, 0x03443524),
     "ilce_7m3": (0x034323A4, 0x03432524),
     "ilce_7rm4a": (0x034433A4, 0x03443524),
 }

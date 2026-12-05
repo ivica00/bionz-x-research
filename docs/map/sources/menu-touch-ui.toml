@@ -26,6 +26,7 @@ records = [
   "E0812:zve10",
   "E9319:viewunified2",
   "E9377",
+  "E9558:viewunified2",
   "E9400",
   "E9401:viewunified2",
   "external-a6400-key-codes-retail-200/*",
@@ -308,3 +309,10 @@ state = "not-started"
 entities = ["ui.camera-language"]
 evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
 next = "On one ILCE-6400 (8.2.5.7 or 8.2.6.0), from a RAM-only mod already loaded by Mod Loader v2, log the matched build row, the pointer and the GetMode value once after start; compare with Setup > Language, change the language in the menu and read again (C28). Then, optionally, WiFiSync could report the raw number in /status so the phone app can show text in the camera's language; not designed here."
+
+[[claim]]
+id = "C29"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, the ACT_HLG consumers gate on FeatureManager+0x131 == 4, compare gamma against 0xE, call the GEN_Icon image helper and setDispState, test getRecViewFromDial(false) against mask 0x00180080 (bits 7, 19, 20), and accept backup gamma bytes 13..16; the MovieRecView bodies dispatch on [this+0x1D8] through TBB tables, store 0x2F576C at [this+0x3E4], and call isPanelAspect16_9 for positioning. The eight layout constructors share the 10,656 B exidx row 0x3A7D24, so the layout ABI remains LOCATED."
+evidence = ["E9558:viewunified2"]

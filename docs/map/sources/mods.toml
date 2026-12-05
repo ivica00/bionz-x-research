@@ -15,6 +15,7 @@ records = [
   "E0802:bm-blockers",
   "E9283:m4",
   "E9316:m4",
+  "E9317:filmsims",
   "E0822:filmsims",
   "E0823:film-sims",
   "E0575-E0577",
@@ -48,7 +49,7 @@ records = [
   "E0820:qemu-pc-remote",
   "E0825:keypad",
   "E0826:lvq",
-  "E0828",
+  "E0828:ilce-7rm4a",
 ]
 
 [[entity]]
@@ -495,7 +496,8 @@ id = "C37"
 entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
 status = "verified-offline"
 text = "FilmSimulations.mod (universal TGT1+LVT1, a6400/a6400_8257, LIVE_PUBLISH_FILM_POST_CFG 1) packs per-recipe [film_post] settings into film_post_cfg[21][4] via bionz-preset/bionz-cli/bionz-app and publishes /tmp_bt/mods/fuji_recipe_state.bin (FRC1, 32 B) for FilmPost.mod Follow mode; verified with Round-4 safety hardening across Unicorn (62/62 LivePicker, 9/9 FilmPost), Ubuntu Linux ptrace (test_mlv2_guard_host.py), and packaged sony-a6400 QEMU Follow-mode IPC (DSC00002.JPG 6000x4000, frs_follow 00000001 cfg=00000002, fp_jpg #0001, 0 faults). No physical camera or hardware /dev/mem run."
-evidence = ["E9316:m4", "E9283:m4"]
+evidence = ["E9316:m4",
+  "E9317:filmsims", "E9283:m4"]
 
 [[claim]]
 id = "C39"
@@ -523,7 +525,7 @@ id = "C51"
 entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "Mod Loader v2 has a target ilce_7rm4a for the ILCE-7RM4A 1.13 (39103_07.2026013101). Its viewUnified2.so (d838dd8d...) carries the ILCE-6400 menu code: set_root +0x6e22e4, the PAS_MenuListTab row draw +0x6e2728 (frame 0x6c/0x18, menu in r4), openLevel2Popup +0x6e2cec and the menu refresh +0x6e2db8 are instruction-identical to the ILCE-6400 2.00 functions apart from call targets, so members, trampolines and original bytes are the ILCE-6400 ones. In QEMU (sony-a7rm4a, RECIPE=ilce_7rm4a, console install) the guard froze 190 im.elf threads and installed the shim and core; the menu showed a Mods tab with three demo mods, a toggle went ON and OFF, an action closed the menu and then showed Active, and a submenu opened. The SD boot companion works there too: with the preload hook, reader and worker installed once from the console into /setting and /etc/ld.so.preload of a persistent eMMC overlay, a cold boot with a FAT32 card holding a SHA-256-pinned MLV2.TAR installed the loader without a console step (189 threads frozen), the Mods tab appeared, ejecting the card switched the mod OFF and restored the six stock tabs, and reinserting it reactivated the loader; a second cold boot on the same overlay changed the submenu values (mod_on, mod_cfg) with 0 Oops. These cold boots ran with the loader built before and after the batch-39 rebase (core.bin differs; guard, shim, hook and reader byte-identical). The guard for this target leaves im.elf's psm_dig_level_m thread out of the freeze: it runs only in accel.ko, and after any signal retries an interrupted receive with msleep() indefinitely, so a PTRACE_ATTACH SIGSTOP never stops it and the blocking waitpid() hung. The skipped thread must also show 0 user time and be the only one of that name, else the guard refuses (-96) before any ptrace; the final build with this check repeated install and cold boot (si4, sb4). Unicorn: guard 24/24, shim and core 39/39 on the 1.13 libraries; the seven other targets build byte-identical, SD companions included (shim.elf symbol tables differ only in a temporary object name; loadable bytes identical). Not run on an ILCE-7RM4A; no camera-side install path is qualified."
-evidence = ["E0828"]
+evidence = ["E0828:ilce-7rm4a"]
 
 [[frontier]]
 id = "F02"

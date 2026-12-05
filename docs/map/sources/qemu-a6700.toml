@@ -267,7 +267,7 @@ records = [
   # E9557 (static, CP census local-model batch 2): 22 more PIPE bits[17:16] setters DECODED; verifier checks ops, call args, direction (claim C8866).
   "E9557",
   # E9558 (static, CP census local-model batch): 33 PIPE bit-31 setter functions DECODED, Unicorn-verified (claim C8867).
-  "E9558",
+  "E9558:a6700",
   # E9559 (static, CP census local-model batch): 48 PIPE single-field setter functions DECODED, Unicorn-verified (claim C8868).
   "E9559",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
@@ -4484,7 +4484,7 @@ id = "C8867"
 entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9558 [O, verifier PASS 33/33, Unicorn trace]: PIPE functions 0x00b7f5aa..0x00b833d6 are one setter per register in 0xF5410840..0xF5410AA0: bit 31 := arg0 bit 0, bits[30:0] kept (read-modify-write), readback, dsb sy, flag-gated call 0xb7ee4a (byte 0x01A684BE == 1), then 0xb7ed80(0, 2, 0, 0)."
-evidence = ["E9558"]
+evidence = ["E9558:a6700"]
 
 [[claim]]
 id = "C8868"

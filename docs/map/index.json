@@ -94,8 +94,8 @@
     "qemu-a7c": {
       "title": "QEMU sony-a7c machine",
       "doc": "docs/map/qemu-a7c.md",
-      "reviewed": "2026-12-02",
-      "evidence_span": "E9317-E9318"
+      "reviewed": "2026-12-04",
+      "evidence_span": "E0828, E9317-E9318"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -3435,7 +3435,8 @@
         "C06",
         "C07",
         "C09",
-        "C17"
+        "C17",
+        "C29"
       ],
       "inactive_claims": []
     },
@@ -6821,7 +6822,9 @@
         "C1",
         "C2",
         "C3",
-        "C4"
+        "C4",
+        "C6",
+        "C7"
       ],
       "inactive_claims": []
     },
@@ -6897,6 +6900,22 @@
       ],
       "inactive_claims": []
     },
+    "a7c.fe-xram": {
+      "area": "qemu-a7c",
+      "name": "sony-a7c.fe_xram (0xFE220000..0xFEFFFFFF)",
+      "kind": "address",
+      "address": null,
+      "aliases": [
+        "0xFE5F5450",
+        "0xFE220000",
+        "0x63daea30"
+      ],
+      "anchor": "qemu-a7c.md#a7c-fe-xram",
+      "active_claims": [
+        "C6"
+      ],
+      "inactive_claims": []
+    },
     "mod.loader-v2-a7c": {
       "area": "qemu-a7c",
       "name": "Mod Loader v2 a7c target",
@@ -6905,7 +6924,9 @@
       "aliases": [
         "MLV2_FLUSH_CPU_MASK",
         "MLV2_MENU_REFRESH_OFF",
-        "ml_flush_all"
+        "ml_flush_all",
+        "verify_fw203_view",
+        "verify_fw203_libobj"
       ],
       "anchor": "qemu-a7c.md#mod-loader-v2-a7c",
       "active_claims": [
@@ -18670,6 +18691,33 @@
         "id": "C8870",
         "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C5",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C6",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C7",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "frontier",
+        "id": "F2",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md"
       }
     ],
     "E1777": [
@@ -39726,6 +39774,13 @@
     ],
     "E9317": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C133",
@@ -45857,6 +45912,13 @@
     ],
     "E9558": [
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C29",
+        "file": "9558-viewunified2-v2b-hlg-moviereview-decompile.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C8867",
@@ -49056,6 +49118,9 @@
     "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
       "qemu-a6400"
     ],
+    "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md": [
+      "qemu-a7c"
+    ],
     "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md": [
       "mods",
       "qemu-a6400"
@@ -49426,6 +49491,9 @@
       "qemu-a6400"
     ],
     "1889-avcam-lens-label-lookup-and-copy.md": [
+      "qemu-a6400"
+    ],
+    "1890-avcam-1a-abi-spec-ready-replays.md": [
       "qemu-a6400"
     ],
     "1890-avcam-dual-axis-rectangle-conversion.md": [
@@ -53834,6 +53902,9 @@
       "mods",
       "qemu-a6700"
     ],
+    "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
+      "mods"
+    ],
     "9317-a6700-adf-img-4022.md": [
       "qemu-a6700"
     ],
@@ -54326,6 +54397,9 @@
     "9558-a6700-cp-static-census-local-model-batch-3-pipe-bit31-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
     ],
+    "9558-viewunified2-v2b-hlg-moviereview-decompile.md": [
+      "menu-touch-ui"
+    ],
     "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
     ],
@@ -54509,6 +54583,12 @@
     ],
     "notes/bm74-playback-capture-receipts.md": [
       "platform-multidevice"
+    ],
+    "notes/ilce-7c-fw200-serviceshell-telemetry.md": [
+      "qemu-a7c"
+    ],
+    "notes/ilce-7c-fw200-usb-and-sd-ground-truth.md": [
+      "qemu-a7c"
     ],
     "notes/ilce-7rm3a-qemu.md": [
       "platform-multidevice"

@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822:ilce-7rm4a", "E0823:ilce-7rm4a", "E0824:ilce-7rm4a", "E0825:ilce-7rm4a", "E0827", "E0828"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822:ilce-7rm4a", "E0823:ilce-7rm4a", "E0824:ilce-7rm4a", "E0825:ilce-7rm4a", "E0827", "E0828:ilce-7rm4a"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -345,7 +345,8 @@ records = [
   "E7050",
   "E1888",
   "E1889",
-  "E1890",
+  "E1890:dual-axis",
+  "E1890:1a-abi",
   "E1891",
   "E1892",
   "E1893",
@@ -500,7 +501,7 @@ records = [
   "E0826:lvq",
   "E0825:ilce-7rm4a",
   "E0827",
-  "E0828",
+  "E0828:ilce-7rm4a",
   "E2005",
   "E2006",
   "E2007",
@@ -2578,7 +2579,7 @@ id = "C147"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A complete native geometry helper aligns two origins to multiples of four and their adjusted extents to multiples of sixteen. The 48 returns reproduce 528 ordered output stores."
-evidence = ["E1890"]
+evidence = ["E1890:dual-axis"]
 
 [[claim]]
 id = "C148"
@@ -7029,7 +7030,7 @@ id = "C8870"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "run.sh RECIPE=ilce_7rm4a sets, unless the caller already set them, every option E0812-E0827 found necessary for the ILCE-7RM4A 1.13 boot, both card slots, stills, movie and playback (refused unless manifest.json names body ilce_7rm4a); PCIE_SD0/PCIE_SD1 put a card image in a slot at start. Two runs (rc1, rc2, E0825 build) with only this switch each wrote DSC00001.JPG (9504 x 6336), C0001.MP4 (1920 x 1080, 60 video packets, no decode error with PyAV/FFmpeg), C0001M01.XML and the thumbnail, browsed both in playback, and logged no Oops."
-evidence = ["E0828"]
+evidence = ["E0828:ilce-7rm4a"]
 
 [[claim]]
 id = "C7950"
