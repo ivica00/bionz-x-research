@@ -21,6 +21,7 @@ records = [
   "E0592",
   "E9101-E9104",
   "E9106",
+  "E9107",
   "E9203",
   "E0807",
   "E0811",
@@ -560,6 +561,13 @@ entities = ["mod.open-gate-32"]
 status = "verified-physical"
 text = "On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 11291adf (ILCE-6100 build) passed its body check and applied every write. With the default 5.1K + Native 3:2 4K canvas (3240x2160), the camera stopped a 4K 24p recording within a second and saved no file, without restarting; the Anamorphic canvas (stock 3840x2160 encoder) and OFF recorded 4K 24p, and 1080p 59.94 with the mod ON matched OFF. The 3240x2160 canvas is the likely cause (not traced). 6K, Full-FOV and HD routing were not recorded."
 evidence = ["E9106"]
+
+[[claim]]
+id = "C9110"
+entities = ["mod.open-gate-32"]
+status = "verified-offline"
+text = "ILCE-6100 1.00 libmpr.so B3 write set for 4K at 3200x2160 (E9107): two id-map rows (0x96AC34/0x96AC40, 3840 -> 3200), five cmp.w #0xF00 -> #0xC80 immediates in CreateNewMovieResource, AddVideoSampleDes and MakeVideoSampleDesInfo, and one GetAspectRatio branch (0x7BF392) so every h=2160 width writes aspect 1. In Unicorn on the original library, 100 attribute inputs: stock+3840 and B3+3200 run the same instructions except the skipped 0x7BF3AA, the record object, profile and box-writer inputs differ only in the width, the avcC matches a real stock clip except level, every site is asserted executed and each per-site ablation is asserted; the repair path keeps a stock 4K clip byte-identical. Offline only: no camera run; residual risks R1-R26 (encoder, av-cam request, vtable callers, real SPS and attribute values) are listed in E9107. No firmware is committed."
+evidence = ["E9107"]
 
 [[entity]]
 id = "mod.ram-app-runtime"

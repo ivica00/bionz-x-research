@@ -1,0 +1,15 @@
+A is3840x2160 3840 2160 1
+A is3840x2160 3200 2160 0
+A is3840x2160 3840 2000 0
+C classify 0xf000870 0x10001 out=2
+C classify 0xf000870 0x20002 out=4
+C classify 0xc800870 0x10001 out=4
+C classify 0xc800870 0x20002 out=4
+C classify 0x7800438 0x10001 out=2
+C classify 0x7800438 0x20002 out=4
+G remap 0xf000870 aspect_in=2 aspect_out=1 foundbyte=170 ret=0
+G remap 0xf000870 aspect_in=0 aspect_out=0 foundbyte=0 ret=0
+G remap 0xf000870 aspect_in=1 aspect_out=1 foundbyte=0 ret=0
+G remap 0xc800870 aspect_in=2 aspect_out=2 foundbyte=0 ret=0
+G remap 0xc800870 aspect_in=0 aspect_out=0 foundbyte=0 ret=0
+G remap 0xc800870 aspect_in=1 aspect_out=1 foundbyte=0 ret=0

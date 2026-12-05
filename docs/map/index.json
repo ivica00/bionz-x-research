@@ -3689,7 +3689,8 @@
         "C9106",
         "C9107",
         "C9108",
-        "C9109"
+        "C9109",
+        "C9110"
       ],
       "inactive_claims": [
         "C18"
@@ -36931,6 +36932,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9107": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9110",
+        "file": "9107-a6100-b3-3200-libmpr-offline-proof.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9200": [
       {
         "area": "bionz-xr",
@@ -53333,6 +53343,9 @@
     "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md": [
       "mods",
       "platform-multidevice"
+    ],
+    "9107-a6100-b3-3200-libmpr-offline-proof.md": [
+      "mods"
     ],
     "9200-a6700-bionz-xr-offline-firmware-decrypt.md": [
       "bionz-xr"

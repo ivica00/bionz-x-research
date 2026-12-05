@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf.
 - **Evidence span:** see record index; last reviewed 2026-12-02.
-- **Deep review:** 0 of 46 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 47 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -175,6 +175,7 @@ Current knowledge:
 - **C9107** `PHYSICAL` HD routed to Mode 10 failed on both bodies tried: on an ILCE-6100 1.00 with an earlier test build, 1080p 59.94 with the mod ON gave wrong colours in live view and in the file (owner observation, no log in the repository); on an ILCE-6400 it tore the live view and the camera became unreachable at record start (E0813). ([E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md), [E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md))
 - **C9108** `OFFLINE` OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included; HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn; the ILCE-6100 hardware run is C9109; no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default). ([E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md))
 - **C9109** `PHYSICAL` On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 11291adf (ILCE-6100 build) passed its body check and applied every write. With the default 5.1K + Native 3:2 4K canvas (3240x2160), the camera stopped a 4K 24p recording within a second and saved no file, without restarting; the Anamorphic canvas (stock 3840x2160 encoder) and OFF recorded 4K 24p, and 1080p 59.94 with the mod ON matched OFF. The 3240x2160 canvas is the likely cause (not traced). 6K, Full-FOV and HD routing were not recorded. ([E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md))
+- **C9110** `OFFLINE` ILCE-6100 1.00 libmpr.so B3 write set for 4K at 3200x2160 (E9107): two id-map rows (0x96AC34/0x96AC40, 3840 -> 3200), five cmp.w #0xF00 -> #0xC80 immediates in CreateNewMovieResource, AddVideoSampleDes and MakeVideoSampleDesInfo, and one GetAspectRatio branch (0x7BF392) so every h=2160 width writes aspect 1. In Unicorn on the original library, 100 attribute inputs: stock+3840 and B3+3200 run the same instructions except the skipped 0x7BF3AA, the record object, profile and box-writer inputs differ only in the width, the avcC matches a real stock clip except level, every site is asserted executed and each per-site ablation is asserted; the repair path keeps a stock 4K clip byte-identical. Offline only: no camera run; residual risks R1-R26 (encoder, av-cam request, vtable callers, real SPS and attribute values) are listed in E9107. No firmware is committed. ([E9107](../evidence/9107-a6100-b3-3200-libmpr-offline-proof.md))
 
 Do not rely on:
 
@@ -344,7 +345,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2), [WiFiSync](#mod-wifisync), [FilmSimulations Live Picker](#mod-film-sims-live-picker)
 
-## Record index (53 files)
+## Record index (54 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -378,6 +379,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9103](../evidence/9103-a6100-mod-loader-port.md) | 2026-11-21 | Porting Mod Loader v2 to the ILCE-6100: first milestone |  |  |
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md) | 2026-12-03 | ILCE-6100 1.00: Open Gate's HD sites are selector catch-alls, the a6100/a6400 header words that differ, and the a6100 profile re-sourced from the 1.00 dump |  | Superseded:** the ILCE-6100 profile values sourced from E0482 (they describe the |
+| [E9107](../evidence/9107-a6100-b3-3200-libmpr-offline-proof.md) | 2026-12-05 | ILCE-6100 1.00: a libmpr write set for 4K recording at 3200x2160 (B3), proven offline in Unicorn, with its residual risks |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
 | [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md) | 2026-11-30 | BM-7.4: the Live Picker disarms on Playback without a stock restore and re-arms on the shooting return, inside the 48-byte state |  | Forward-vs-swallow is **asserted** by the resume-address counter (the harness stub is `bx lr`, so a call there is the trampoline's tail-call) together with `test_forward_counter_calibrates`; code inspection (the handler  / Review closure (supersedes the "Reviewer pass" item):** two reviewer passes recorded — `ses_dd80199c3ffe9SP1QbUhc6n0z4` (four low findings) and `ses_dd7635c4affeUvb5a1YPvXyQ4k` (fix-confirm), both `verdict: pass`. |

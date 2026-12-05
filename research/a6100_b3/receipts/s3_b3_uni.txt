@@ -1,0 +1,91 @@
+== 100 inputs, stock/3840 vs B3(n8b)/3200; 72 pass stock CreateNewMovieResource
+  returns equal on all inputs: sra, gra, id0, id1, cnmr, avsd, mvsd, vsample, gpir0, gpira5, chk0, chka5
+  traces equal on all inputs except GetAspectRatio: stock runs 0x7bf3aa after N8b's branch, B3 skips it
+  width-only differences (object 0x3000 B, MVSD out 0x14 B, profile 0x40 B as u16 offsets) -> inputs:
+    (('0x64', '0xda', '0x2308', '0x2354'), ('0x8',), ('0x4',)): 72
+    (('0x64', '0x2308'), ('0x8',), ()): 28
+  stubbed-call args that differ stock vs B3, all 3840 -> 3200 or SPS width in macroblocks 240 -> 200 (step, callee, arg index) -> count:
+    ('0x7c926c', 'stub_0x7be42c', 0): 100
+    ('0x7d45cc', 'stub_0x7be308', 1): 200
+    ('0x7d45cc', 'stub_0x7be308', 2): 450
+    ('0x7d45cc', 'stub_0x7be320', 1): 100
+    ('0x7d45cc', 'stub_0x7be320', 2): 150
+    ('0x7d45cc', 'stub_0x7be33c', 2): 50
+    ('0x7d45cc', 'stub_0x7be3c4', 2): 250
+    ('0x7d45cc', 'stub_0x7be42c', 0): 100
+    ('0x7d45cc', 'stub_0x7be42c', 2): 250
+    ('0x7d4e50', 'stub_0x7be42c', 0): 288
+  box-writer inputs stock vs B3 (writer, u16 width offsets 3840 -> 3200) -> inputs: {(('0x7db744', (8,)), ('0x7db934', ())): 100}
+  avcC handed to 0x7DB934 on the 72 CNMR-success inputs: on XAVC = CNMR's this+0xC0 and = clip C0006 avcC (version 1, profile 100, compat 0, lengthSize 4, ext 1, chroma 1, 8-bit). (brand, level, ext flag) -> inputs: {('XAVC', 51, 1): 28, ('XAVC', 52, 1): 8, ('MSNV', 50, 0): 20, ('MSNV', 42, 0): 16}
+  GetSpsExtAreaInfo reads no SPS byte past 4; the width field starts at bit 49 (asserted per input)
+  N-sites executed on B3 (N1/N2 = map row read) -> inputs:
+    MSNV ('N1', 'N2', 'N3', 'N4', 'N6', 'N7'): 10
+    MSNV ('N1', 'N2', 'N3', 'N4', 'N6', 'N7', 'N8b'): 20
+    MSNV ('N1', 'N2', 'N3', 'N4', 'N7'): 4
+    MSNV ('N1', 'N2', 'N3', 'N4', 'N7', 'N8b'): 16
+    XAVC ('N1', 'N2', 'N3', 'N4', 'N5', 'N7'): 14
+    XAVC ('N1', 'N2', 'N3', 'N4', 'N5', 'N7', 'N8b'): 36
+  ablation (that site back to stock, 3200): (sites hit, signature) -> inputs; signature = returns that
+  changed (field, B3, ablated), else 'state' keys changed + 'args' (arg index, B3, ablated) given to stubs
+    N1: (('N1',), (('id0', 13, ('MISS', 838860802)),)): 100
+    N2: (('N2',), (('id1', 14, ('MISS', 838860802)),)): 100
+    N3: (('N3',), ('this', 'args', (1, 1528, 1558), (3, 56, 805315328))): 20
+    N3: (('N3',), ('this', 'args', (1, 1619, 1558), (3, 1, 805315328), 'callees')): 8
+    N3: (('N3',), (('cnmr', 0, 2961244161), ('chk0', (1, 0), (0, 0)), ('chka5', (1, 0), (2779096485, 2961244161)))): 72
+    N4: (('N4',), (('avsd', 0, 2961244161),)): 100
+    N5: (('N5',), ('writers', ('0x7db744', 23, 51, 52), ('0x7db934', 3, 51, 52), 'args', (1, 51, 52))): 40
+    N5: (('N5',), ()): 10
+    N5: ((), ()): 50
+    N6: (('N6',), ('writers', ('0x7db744', 21, 100, 77), ('0x7db744', 23, 50, 40), ('0x7db934', 1, 100, 77), ('0x7db934', 3, 50, 40), 'args', (0, 100, 77), (1, 50, 40))): 30
+    N6: ((), ()): 70
+    N7: (('N7',), (('mvsd', 0, 2953838598),)): 100
+    N8b: (('N8b',), (('chk0', (1, 0), (0, 0)), ('chka5', (1, 0), (2779096485, 2961244161)))): 72
+    N8b: ((), ()): 28
+    N3-N7: (('N3', 'N4', 'N5', 'N7'), (('avsd', 0, 2961244161), ('mvsd', 0, 2953838598))): 14
+    N3-N7: (('N3', 'N4', 'N5', 'N7'), (('cnmr', 0, 2961244161), ('avsd', 0, 2961244161), ('mvsd', 0, 2953838598), ('chk0', (1, 0), (0, 0)), ('chka5', (1, 0), (2779096485, 2961244161)))): 36
+    N3-N7: (('N3', 'N4', 'N6', 'N7'), (('avsd', 0, 2961244161), ('mvsd', 0, 2953838598))): 10
+    N3-N7: (('N3', 'N4', 'N6', 'N7'), (('cnmr', 0, 2961244161), ('avsd', 0, 2961244161), ('mvsd', 0, 2953838598), ('chk0', (1, 0), (0, 0)), ('chka5', (1, 0), (2779096485, 2961244161)))): 20
+    N3-N7: (('N3', 'N4', 'N7'), (('avsd', 0, 2961244161), ('mvsd', 0, 2953838598))): 4
+    N3-N7: (('N3', 'N4', 'N7'), (('cnmr', 0, 2961244161), ('avsd', 0, 2961244161), ('mvsd', 0, 2953838598), ('chk0', (1, 0), (0, 0)), ('chka5', (1, 0), (2779096485, 2961244161)))): 16
+  stubbed callees (return 0, no side effects): memcpy stub_0x192934 stub_0x258784 stub_0x7be308 stub_0x7be320 stub_0x7be33c stub_0x7be354 stub_0x7be3c4 stub_0x7be3f8 stub_0x7be42c stub_0x7be47c stub_0x7be520 stub_0x7be5c0 stub_0x7beb14 stub_0x7bf230 stub_0x7bf23c stub_0x7bf248 stub_0x7c1908 stub_0x7c1914 stub_0x7c9094 stub_0x7c9abc stub_0x7cb774 stub_0x7d2af4 stub_0x7d2df8 stub_0x7d2e6c stub_0x7d9898 stub_0x7db278 stub_0x7db2a4 stub_0x7db2d0 stub_0x7db318 stub_0x7db344 stub_0x7db370 stub_0x7db404 stub_0x7db44c stub_0x7db570 stub_0x7db59c stub_0x7db5d0 stub_0x7db604 stub_0x7db66c stub_0x7db70c stub_0x7db744 stub_0x7db77c stub_0x7db7b4 stub_0x7db86c stub_0x7db934 stub_0x7dba80 stub_0x7dbadc stub_0x92b620
+  dropped B2 addresses 0x7c7fd0 0xa2f114 0xa2f124 0xa2f134 0xa2f144 0xa2f154 read: never (all runs incl. ablations)
+  N5 runs but changes nothing (CNMR result, avcC level) -> inputs: {('CNMR ok', 52): 8, ('CNMR fail', None): 2}
+
+VERDICT (asserted above, image = n8_uni.build("n8b")):
+- 100 inputs: B3/3200 runs the same instructions as stock/3840 in every real range (only difference: N8b
+  skips the stock `bne` at 0x7BF3AA); all returns equal; object 0x3000 B, MVSD output and profile differ only
+  in u16 fields 3840 -> 3200 (object +0x64, +0xDA, +0x2308, +0x2354; MVSD +8; profile +4); stubbed-call args
+  differ only 3840 -> 3200, plus the SPS width 240 -> 200 macroblocks in AddAVCSeqParamSet's log calls
+  (callees look like log/trace helpers: Inferred). Close-path aspect 1, checker 0x8EBF40 OK on 72 inputs.
+- First video sample (plan item 3, bounded): AddVideoSample 0x7CC040 runs to the libmp4 writer on every input
+  with the same path, return and writer args on stock and B3 (sample args are placeholders). 0x7CC040 and
+  0x7CBE50 have no load of the width fields (static scan: Inferred), so this shows the path runs; it adds
+  no B3-specific evidence.
+- Executed: N1/N2 (map rows read) and N3, N4, N7 on all 100; N5 on all 50 XAVC; N6 on 30 of 50 MSNV;
+  N8b on the 72 close-path inputs. Ablating a site that did not run changes nothing (asserted).
+- Ablation effects: N1/N2 id 13/14 -> MISS; N3 CNMR 0xB0810001 (and aspect left = stack bytes); N4 AVSD
+  0xB0810001; N7 MVSD 0xB0100006; N8b aspect = stack bytes -> 0x8EBF40 error on the 0xA5 stack; N5: avcC
+  level handed to 0x7DB934 51 -> 52 (40 inputs; no change on 10: 8 whose stock level is already 52, 2 where
+  CNMR fails);
+  N6: avcC profile/level 100/50 -> 77/40. So B3 hands the writers the stock-4K profile/level (Proven).
+- avcC handed to 0x7DB934 (XAVC, CNMR success): = CNMR's own this+0xC0 header and matches the real stock
+  clip C0006 in every field (version 1, profile 100, compat 0, lengthSize 4, chroma 1, 8-bit) except level:
+  51 (C0006's) on 28 inputs, 52 on 8, same on stock and B3.
+- AddVideoSampleDes runs with the real args its REC entry builds, from the clip's SPS (stock) and the same SPS
+  with the width set to 3200 (B3); GetSpsExtAreaInfo reads no SPS byte past 4 (asserted).
+- Sample entry handed to 0x7DB744 on stock matches C0006's avc1 entry in width, height and both dpi fields
+  (3840 x 2160, 72 dpi; asserted); its other bytes are compared only stock vs B3.
+- Dropped B2 addresses 0x7C7FD0, 0xA2F114..54: never read (all runs, incl. ablations; memcpy stub covered).
+LIMITS (not proven here):
+- Every callee in the stub list returns 0 with no side effects. The box writers 0x7DB744/0x7DB934 are not
+  run: their inputs are proven, their byte output is Inferred to follow their inputs (same code, inputs equal
+  except width). AddAVCSeqParamSetSub 0x7CB774 (stores the SPS bytes) is stubbed.
+- SPS input: B3 gets the clip SPS with only the width changed. Run-time only: that the encoder's real 3200 SPS
+  differs from stock 4K only in the size fields (design R25). The SPS log loop only feeds log stubs.
+- All inputs use attribute rate 2, codec 3, progressive 1, f14 1; the camera's real 4K values: design R26.
+- "Never read" (dropped B2) and "map row read" (N1/N2) cover reads by the real code and the memcpy stub
+  only; a stubbed callee handed a pointer would not be seen. N1/N2 "executed" = row read anywhere in
+  the chain; the ablation (id -> MISS) is what ties each row to the id lookup.
+- N7 runs because MakeVideoSampleDesInfo is called directly; its reach from REC is Unknown (design §2).
+- On the 28 inputs where stock CreateNewMovieResource fails, the GetProfileInfoForRec path depends on
+  leftover stack bytes (stock and B3 alike); compared per stack fill only.

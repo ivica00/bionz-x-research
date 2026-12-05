@@ -1,0 +1,51 @@
+== 1. 0x8EBF40(aspect, out): CloseRecFile @0x912A5A; non-zero -> error exit 0x913006
+  aspect 0x0: ret 0x0  out 0x0
+  aspect 0x1: ret 0x0  out 0x1
+  aspect 0x2: ret 0xb0810001  out 0x0
+  aspect 0x3: ret 0xb0810001  out 0x0
+  aspect 0xa5a5a5a5: ret 0xb0810001  out 0x0
+
+== 2. GetAspectRatio grid (out pre-filled 0xA5A5A5A5): differences from stock
+  513 widths x 10 heights per image
+  n8: 2 differing (w,h); sample [((3200, 2160), (2779096485, 1)), ((3840, 2160), (1, 2779096485))]
+  n8b: 512 differing (w,h); sample [((0, 2160), (2779096485, 1)), ((8, 2160), (2779096485, 1)), ((16, 2160), (2779096485, 1)), ((24, 2160), (2779096485, 1))]
+  N8 : 3200x2160 -> 1, but stock 3840x2160 -> unwritten (stale) while the mod is ON
+  N8b: every h=2160 width -> 1; all other (w,h) identical to stock; 3840x2160 still 1
+
+== 3. chain to If::GetProfileInfoForRec 0x7D4E50, whole stack pre-filled, out = stack local
+  rm 0x30 brand 0x58415643 tv 0: stock aspect 1; B3 aspect 0 (zero stack) / 0xa5a5a5a5 (0xA5 stack); N8 and N8b aspect 1, profile = stock except width
+  rm 0x30 brand 0x58415643 tv 2: stock aspect 1; B3 aspect 0 (zero stack) / 0xa5a5a5a5 (0xA5 stack); N8 and N8b aspect 1, profile = stock except width
+  100 inputs: 72 reach the close path (all asserted as above), 28 fail in CNMR on stock too (same return on B3/N8/N8b)
+
+== 4. CreateVideoCodecType checkers on the chain's profile (CloseRecFile 0x9131BA, before 0x912A56)
+  (0x8EBC30 is fed the main profile here, not its real input -> its 0xB0810001 is a harness artefact, R19)
+  stock/3840 vs N8 and N8b/3200: (ret, out) identical on all 72 inputs; distinct results seen:
+    (('0x8ebb30', '0x0', '0x15'), ('0x8ebc30', '0xb0810001', '0xa5a5a5a5'))
+    (('0x8ebb30', '0x0', '0x16'), ('0x8ebc30', '0xb0810001', '0xa5a5a5a5'))
+  negative control: 3200 profile on the stock image (0x8EBC28 = 3840) -> 0x8EBB30 0xb0810001 on all -> B2 0x8EBC28 is REQUIRED on the normal close path
+
+== 5. GetProfileInfoForRepair 0x7C23EC (via If 0x7D4FB0), real code; file parser 0x7DAEE8 stood in
+  72 inputs with a recorded clip x stack fills 0x00/0xA5, all asserted:
+  - stock 4K clip: stock firmware and N8b give byte-identical repair profiles (aspect 1)
+  - 3200 clip with N8b: aspect 1, profile = stock 4K's except width (+4)
+  - 3200 clip with the mod OFF (stock firmware): aspect left unwritten = stack bytes (R8)
+
+  dropped B2 addresses (0x7C7FD0, 0xA2F114..54) read: never
+
+VERDICT (asserted above):
+- 0x8EBF40 accepts aspect 0/1 only; anything else = CloseRecFile error 0xB0810001.
+- B3 without a fix: 3200 clip profile+8 is never written; value = stack contents (0 with a zero stack,
+  0xA5A5A5A5 with a 0xA5 stack) -> CloseRecFile success depends on leftover stack bytes.
+- N8 (0x7BF390 70->48): 3200 -> 1 (16:9); stock 3840 -> unwritten while ON. Rec cannot close a 3840
+  clip while ON (SetRecAttribute rejects it), so the flaw moves to GetProfileInfoForRepair of a stock
+  4K clip while ON.
+- N8b (0x7BF392 0A->0B): 3200 -> 1 and 3840 -> 1; the profile struct for 3200 equals stock 3840's byte
+  for byte except the width (+4); differs from stock only for h=2160 widths stock left unwritten.
+- Repair path run for real (GetProfileInfoForRepair 0x7C23EC + copy helpers + profile builder + GetAspectRatio):
+  N8b leaves a stock 4K clip's repair profile byte-identical to stock; a 3200 clip gets aspect 1 with N8b. With
+  the mod OFF the aspect is left unwritten: emulated from If 0x7D4FB0 that is the buffer's old bytes; the real
+  caller 0x91D93C clears the buffer first (0x8EA790(buf, 0, 0x250) at 0x91D964), so on the camera it would
+  be 0 (Inferred from the listing, not emulated) (R8).
+LIMITS: the repair run's MP4 parser 0x7DAEE8 is stood in: it hands back the structs the record side gave
+  the copy helpers (Inferred: it reads back what was recorded); 0x7C600C / 0x7C5C68 stay stubbed (0).
+  Every exit from the real ranges is asserted to be a direct call to the stubbed address.
