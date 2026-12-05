@@ -308,3 +308,10 @@ state = "not-started"
 entities = ["ui.camera-language"]
 evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
 next = "On one ILCE-6400 (8.2.5.7 or 8.2.6.0), from a RAM-only mod already loaded by Mod Loader v2, log the matched build row, the pointer and the GetMode value once after start; compare with Setup > Language, change the language in the menu and read again (C28). Then, optionally, WiFiSync could report the raw number in /status so the phone app can show text in the camera's language; not designed here."
+
+[[claim]]
+id = "C29"
+entities = ["mod.mtf2-touch"]
+status = "verified-offline"
+text = "MenuTouchFull builds for the ILCE-7RM4A 1.13 (--target ilce_7rm4a): its release and press hooks are the 8.2.5.7 libObj.so handlers at +0x625ee8 / +0x625ff4 (masked-identical over 256 B) and its tab, row and popup members are the ILCE-6400 ones. In QEMU (sony-a7rm4a, TOUCHSCREEN=1) with Sony's Touch Operation set On, taps switched tabs, selected and opened a row, picked a popup option that was applied, closed the popup by a tap beside it, and a horizontal swipe changed the page; with Touch Operation Off no touch reached the menu. Taps at the panel edge (x=13, or 620,465) never reached the press/release hooks. Rows of the injected Mods tab are not touch-handled, by design. Not run on an ILCE-7RM4A."
+evidence = ["E0829"]

@@ -213,6 +213,10 @@ jobs:
           python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7rm4a shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7rm4a/build.json
           bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf
           python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf
+          # ILCE-7RM4A 1.13 (E0829): the 6400 mods at their 1.13 sites; the site checks need firmware and run offline
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7rm4a --target ilce_7rm4a
+          bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7rm4a --target ilce_7rm4a
+          bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7rm4a --target ilce_7rm4a
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

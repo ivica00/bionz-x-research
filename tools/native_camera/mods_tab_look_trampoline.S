@@ -36,6 +36,9 @@ mtl_hook:
 #if defined(MLV2_TARGET_ILCE6400A) || defined(TARGET_ILCE6400A)
 2:  .word 0x067a85ff  /* libObj+0x7e65fe (Thumb) */
 3:  .word 0x067a863b  /* resume at libObj+0x7e663a (Thumb) */
+#elif defined(TARGET_ILCE7RM4A)
+2:  .word 0x069adbaf  /* libObj+0x85fbae (Thumb, ILCE-7RM4A 1.13; reference_layout_ilce7rm4a.txt) */
+3:  .word 0x069adbeb  /* resume at libObj+0x85fbea (Thumb, ILCE-7RM4A 1.13) */
 #elif defined(TARGET_ILCE6400_8257)
 2:  .word 0x064b54f7  /* libObj+0x79d4f6 (Thumb, retail FW 2.00 8.2.5.7) */
 3:  .word 0x064b5533  /* resume at libObj+0x79d532 (Thumb, retail FW 2.00 8.2.5.7) */

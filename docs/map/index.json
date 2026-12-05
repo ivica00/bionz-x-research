@@ -3453,7 +3453,8 @@
         "C07",
         "C08",
         "C10",
-        "C15"
+        "C15",
+        "C29"
       ],
       "inactive_claims": []
     },
@@ -3571,6 +3572,7 @@
         "C40",
         "C41",
         "C51",
+        "C52",
         "C9108",
         "C42",
         "C46"
@@ -3668,7 +3670,8 @@
       "anchor": "mods.md#mod-rear-lcd-60fps",
       "active_claims": [
         "C17",
-        "C35"
+        "C35",
+        "C52"
       ],
       "inactive_claims": []
     },
@@ -3803,7 +3806,8 @@
       ],
       "anchor": "mods.md#mod-dcv-soft",
       "active_claims": [
-        "C29"
+        "C29",
+        "C52"
       ],
       "inactive_claims": []
     },
@@ -18669,6 +18673,22 @@
         "kind": "claim",
         "id": "C8870",
         "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0829": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C29",
+        "file": "0829-ilce-7rm4a-ilce-6400-mods-port-in-qemu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C52",
+        "file": "0829-ilce-7rm4a-ilce-6400-mods-port-in-qemu.md",
         "status": "verified-offline"
       }
     ],
@@ -49059,6 +49079,9 @@
     "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md": [
       "mods",
       "qemu-a6400"
+    ],
+    "0829-ilce-7rm4a-ilce-6400-mods-port-in-qemu.md": [
+      "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

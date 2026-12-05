@@ -49,6 +49,7 @@ records = [
   "E0825:keypad",
   "E0826:lvq",
   "E0828",
+  "E0829",
 ]
 
 [[entity]]
@@ -524,6 +525,13 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "Mod Loader v2 has a target ilce_7rm4a for the ILCE-7RM4A 1.13 (39103_07.2026013101). Its viewUnified2.so (d838dd8d...) carries the ILCE-6400 menu code: set_root +0x6e22e4, the PAS_MenuListTab row draw +0x6e2728 (frame 0x6c/0x18, menu in r4), openLevel2Popup +0x6e2cec and the menu refresh +0x6e2db8 are instruction-identical to the ILCE-6400 2.00 functions apart from call targets, so members, trampolines and original bytes are the ILCE-6400 ones. In QEMU (sony-a7rm4a, RECIPE=ilce_7rm4a, console install) the guard froze 190 im.elf threads and installed the shim and core; the menu showed a Mods tab with three demo mods, a toggle went ON and OFF, an action closed the menu and then showed Active, and a submenu opened. The SD boot companion works there too: with the preload hook, reader and worker installed once from the console into /setting and /etc/ld.so.preload of a persistent eMMC overlay, a cold boot with a FAT32 card holding a SHA-256-pinned MLV2.TAR installed the loader without a console step (189 threads frozen), the Mods tab appeared, ejecting the card switched the mod OFF and restored the six stock tabs, and reinserting it reactivated the loader; a second cold boot on the same overlay changed the submenu values (mod_on, mod_cfg) with 0 Oops. These cold boots ran with the loader built before and after the batch-39 rebase (core.bin differs; guard, shim, hook and reader byte-identical). The guard for this target leaves im.elf's psm_dig_level_m thread out of the freeze: it runs only in accel.ko, and after any signal retries an interrupted receive with msleep() indefinitely, so a PTRACE_ATTACH SIGSTOP never stops it and the blocking waitpid() hung. The skipped thread must also show 0 user time and be the only one of that name, else the guard refuses (-96) before any ptrace; the final build with this check repeated install and cold boot (si4, sb4). Unicorn: guard 24/24, shim and core 39/39 on the 1.13 libraries; the seven other targets build byte-identical, SD companions included (shim.elf symbol tables differ only in a temporary object name; loadable bytes identical). Not run on an ILCE-7RM4A; no camera-side install path is qualified."
 evidence = ["E0828"]
+
+[[claim]]
+id = "C52"
+entities = ["mod.loader-v2", "mod.rear-lcd-60fps", "mod.dcv-soft"]
+status = "verified-offline"
+text = "ModsTabLook, RearLcd60fps and MenuTouchFull build for Mod Loader v2 target ilce_7rm4a (ILCE-7RM4A 1.13) at 39 sites read from the 1.13 libraries (tools/native_camera/mlv2/ilce7rm4a_mods.py verifies each by symbol, PLT stub, RTTI vtable, unique bytes or bl target), with a reference layout from QEMU im.elf maps; DcvSoft is the ILCE-6400 8.2.5.7 package unchanged because the 1.13 /usr/sabin dcv_psf tables are byte-identical. The ModsTabLook lookup moved from libObj.so +0x79d526 to +0x85fbde (same 12 bytes); RearLcd60fps hooks libbackup.so Backup_read +0x1204 and calls setCameraDispResolutionEEFrameRateNoAdapter at viewUnified2.so +0x446ab8, instruction-identical to 8.2.5.7 with the same 13 BK4 keys. In QEMU (sony-a7rm4a, RECIPE=ilce_7rm4a) all four ran in one session with 0 Oops: the MODS tab artwork replaced the star icon, DcvSoft bind-mounted three tables on /usr/sabin, and RearLcd60fps applied ON/OFF live with its hook in place, but no Backup_read of 0x01071489 reached it, so the override itself is unconfirmed. The other targets' 17 loader and mod builds are byte-identical. Not run on an ILCE-7RM4A; SilentShutterUnlock, BitrateBoost, MovieNR and SLog3Ext are not ported."
+evidence = ["E0829"]
 
 [[frontier]]
 id = "F02"
