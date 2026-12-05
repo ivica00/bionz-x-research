@@ -270,6 +270,10 @@ records = [
   "E9558",
   # E9559 (static, CP census local-model batch): 48 PIPE single-field setter functions DECODED, Unicorn-verified (claim C8868).
   "E9559",
+  # E9560 (static, CP census local-model batch): 35 STOR accessor part 1 functions DECODED, Unicorn-verified (claim C8869).
+  "E9560",
+  # E9561 (static, CP census local-model batch): 35 STOR accessor part 2 functions DECODED, Unicorn-verified (claim C8870).
+  "E9561",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -4492,3 +4496,17 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9559 [O, verifier PASS 48/48, Unicorn trace]: 48 PIPE single-field setters (0x00b7ebce..0x00b8493e) on 0xF5410014, 0xF5410A2C, 0xF5411000-0xF5411104, 0xF5411400-0xF5411408 and 0xF5412014-0xF5412044 each set one traced field from arg0 (mostly one bit := arg0 bit 0; also [21:0], [10:8], [6:4], [3:0], [31:24], [31:28] and a clear-low-byte-then-OR form), keep the rest, read back and issue dsb sy; 0x00b8493e writes the constant 0x3ff."
 evidence = ["E9559"]
+
+[[claim]]
+id = "C8869"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9560 [O, verifier PASS 35/35, Unicorn trace]: 35 STOR accessor part 1 accessor functions (0x007955b2..0x00795ce6; registers 0xf4804200..0xf49300ec) DECODED with traced store fields per function (table in E9560)."
+evidence = ["E9560"]
+
+[[claim]]
+id = "C8870"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9561 [O, verifier PASS 35/35, Unicorn trace]: 35 STOR accessor part 2 accessor functions (0x00795d0a..0x00970836; registers 0xf4800800..0xf4804230) DECODED with traced store fields per function (table in E9561)."
+evidence = ["E9561"]
