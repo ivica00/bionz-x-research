@@ -5818,7 +5818,11 @@
         "C8865",
         "C8866",
         "C8867",
-        "C8868"
+        "C8868",
+        "C8869",
+        "C8870",
+        "C8871",
+        "C8872"
       ],
       "inactive_claims": [
         "C49",
@@ -45873,6 +45877,42 @@
         "status": "verified-offline"
       }
     ],
+    "E9560": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8869",
+        "file": "9560-a6700-cp-static-census-local-model-batch-5-stor-accessor-part-1-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9561": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8870",
+        "file": "9561-a6700-cp-static-census-local-model-batch-6-stor-accessor-part-2-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9562": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8871",
+        "file": "9562-a6700-cp-static-census-local-model-batch-7-vph-accessor-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9563": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8872",
+        "file": "9563-a6700-cp-static-census-local-model-batch-8-aif-and-scu-accessor-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -54327,6 +54367,18 @@
       "qemu-a6700"
     ],
     "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9560-a6700-cp-static-census-local-model-batch-5-stor-accessor-part-1-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9561-a6700-cp-static-census-local-model-batch-6-stor-accessor-part-2-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9562-a6700-cp-static-census-local-model-batch-7-vph-accessor-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9563-a6700-cp-static-census-local-model-batch-8-aif-and-scu-accessor-unicorn-verified.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

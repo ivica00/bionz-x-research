@@ -5,15 +5,15 @@
       "functions": 2310,
       "id": "VPH",
       "intids": 14,
-      "maturity_pct": 58.94097755917285,
+      "maturity_pct": 59.317553027970796,
       "milestone": "P1",
       "pages": 31,
       "phase": 1,
       "registers": 897,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 3153,
-        "LOCATED": 99
+        "DECODED": 3188,
+        "LOCATED": 64
       },
       "tasks": 0,
       "title": "VPH / VFXMIX / DPL display"
@@ -95,15 +95,15 @@
       "functions": 52,
       "id": "SCU",
       "intids": 0,
-      "maturity_pct": 51.422764227642354,
+      "maturity_pct": 51.707317073170806,
       "milestone": "P1",
       "pages": 6,
       "phase": 1,
       "registers": 59,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 92,
-        "LOCATED": 29,
+        "DECODED": 93,
+        "LOCATED": 28,
         "UNMAPPED": 1
       },
       "tasks": 0,
@@ -148,7 +148,7 @@
       "functions": 159,
       "id": "AIF",
       "intids": 29,
-      "maturity_pct": 43.23355817875255,
+      "maturity_pct": 43.52866779089422,
       "milestone": "P1",
       "pages": 52,
       "phase": 1,
@@ -156,8 +156,8 @@
       "states": {
         "CONTRACT": 1,
         "CONTRACT (needs-runtime)": 3,
-        "DECODED": 611,
-        "LOCATED": 571
+        "DECODED": 621,
+        "LOCATED": 561
       },
       "tasks": 0,
       "title": "AIF/AIC, TDL & DMA"
@@ -167,14 +167,14 @@
       "functions": 245,
       "id": "STOR",
       "intids": 0,
-      "maturity_pct": 46.233333333333206,
+      "maturity_pct": 50.31666666666667,
       "milestone": "P1",
       "pages": 15,
       "phase": 1,
       "registers": 339,
       "states": {
-        "DECODED": 364,
-        "LOCATED": 236
+        "DECODED": 434,
+        "LOCATED": 166
       },
       "tasks": 0,
       "title": "Storage: HS block, OSPI & Adam"
@@ -258,11 +258,11 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 51.49304708465235,
+      "maturity_pct": 52.483532568916566,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 38.98016997167134
+          "maturity_pct": 50.481586402266075
         },
         "ghidra": {
           "count": 1864,
@@ -274,14 +274,14 @@
         }
       },
       "states": {
-        "DECODED": 3092,
-        "LOCATED": 1002,
+        "DECODED": 3208,
+        "LOCATED": 886,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 357,
-        "unverified": 3737
+        "PASS": 473,
+        "unverified": 3621
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.05550401022245
+  "overall_pct": 41.20407683286208
 }
