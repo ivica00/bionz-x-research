@@ -167,14 +167,14 @@
       "functions": 245,
       "id": "STOR",
       "intids": 0,
-      "maturity_pct": 46.233333333333206,
+      "maturity_pct": 48.27499999999994,
       "milestone": "P1",
       "pages": 15,
       "phase": 1,
       "registers": 339,
       "states": {
-        "DECODED": 364,
-        "LOCATED": 236
+        "DECODED": 399,
+        "LOCATED": 201
       },
       "tasks": 0,
       "title": "Storage: HS block, OSPI & Adam"
@@ -258,11 +258,11 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 51.49304708465235,
+      "maturity_pct": 51.79190046352517,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 38.98016997167134
+          "maturity_pct": 42.45042492917836
         },
         "ghidra": {
           "count": 1864,
@@ -274,14 +274,14 @@
         }
       },
       "states": {
-        "DECODED": 3092,
-        "LOCATED": 1002,
+        "DECODED": 3127,
+        "LOCATED": 967,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 357,
-        "unverified": 3737
+        "PASS": 392,
+        "unverified": 3702
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.05550401022245
+  "overall_pct": 41.10033201705337
 }
