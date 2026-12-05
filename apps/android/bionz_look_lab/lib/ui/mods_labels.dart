@@ -246,10 +246,22 @@ extension ModsText on AppLocalizations {
     _ => null,
   };
 
+  /// The plain warning for [id], or the one of the phone's file for this
+  /// build when it has its own ([PhoneModPin.warning]: the 8.2.5.7
+  /// Arrivederci changes the tone curve only and saves nothing).
+  String? modWarningFor(String id, PhoneModPin? pin) {
+    final own = pin?.warning;
+    if (own == null) return modWarning(id);
+    return switch (id) {
+      'arrivederci' => modWarnArrivederciCurveOnly,
+      _ => own,
+    };
+  }
+
   /// The short warning a row and the plan show: the plain warning, else
   /// the plain "good to know", else the Mod Manager's own (translated).
-  String? modShortWarning(CatalogMod m) =>
-      modWarning(m.id) ?? modKnow(m.id) ?? m.warningIn(localeName);
+  String? modShortWarning(CatalogMod m, {PhoneModPin? pin}) =>
+      modWarningFor(m.id, pin) ?? modKnow(m.id) ?? m.warningIn(localeName);
 
   /// How well a mod is tested, in human words, from the catalog's status
   /// and [testedInSimulationOnly] (which wins over "Works, less tested").

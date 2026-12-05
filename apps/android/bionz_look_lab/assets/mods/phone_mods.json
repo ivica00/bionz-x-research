@@ -78,9 +78,34 @@
           "exclusive_group": "movie_slog3",
           "requires_ack": true,
           "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
-          "computer_only": true,
-          "reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
-          "files": []
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "8.2.5.7",
+              "available": true,
+              "asset": "ilce_6400-8.2.5.7/Arrivederci.mod",
+              "size": 1692,
+              "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13",
+              "smod_version": 2,
+              "version": "8.2.5.7 tone curve only, repository fa9f5cc7",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "fa9f5cc734aca3a97f1234f50a12d762bca55ff3",
+                "path": "mods/ilce_6400_8257/Arrivederci.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/fa9f5cc734aca3a97f1234f50a12d762bca55ff3/mods/ilce_6400_8257/Arrivederci.mod"
+              },
+              "note": "Tone curve only on 8.2.5.7: no colour matrix, so nothing is saved in Backup.bin and a restart undoes it. Built with mods/arri_isp/arrivederci/build_v3_wsl.sh --target ilce_6400_8257, checked offline in Unicorn and in the 8.2.5.7 emulator (ON, OFF, ON). Not run on a camera yet.",
+              "reason": null,
+              "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+            },
+            {
+              "build": "8.2.6.0",
+              "available": false,
+              "reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+            }
+          ]
         },
         {
           "id": "rear_lcd_60fps",
@@ -403,9 +428,15 @@
           "exclusive_group": null,
           "requires_ack": true,
           "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
-          "computer_only": true,
-          "reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
-          "files": []
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "",
+              "available": false,
+              "reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+            }
+          ]
         },
         {
           "id": "mods_tab_look",

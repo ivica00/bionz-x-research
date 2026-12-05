@@ -49,8 +49,10 @@ source, size and SHA-256, or the reason there is none:
 - ILCE-6400A 1.01: ``mods/ilce_6400a/*.mod``, as the Mod Manager bundles them. No Mod
   Loader v2 build is published for this body (the Mac needs one built locally), so the
   phone cannot install them yet.
-- Arrivederci, on every target: computer only (``COMPUTER_ONLY``): it can leave its
-  colour matrix saved in Backup.bin, and a phone install must be undone by a restart.
+- Arrivederci on build 8.2.5.7: ``mods/ilce_6400_8257/Arrivederci.mod``, the tone curve only
+  (no colour matrix), so nothing it writes is saved in Backup.bin (its README). On 8.2.6.0
+  and the ILCE-6400A: computer only (``ARRIVEDERCI_COMPUTER_ONLY``): those files can leave
+  their colour matrix saved in Backup.bin, and a phone install must be undone by a restart.
 - WiFiSync, on every target and build: ``mods/wifisync/WiFiSync.mod``, one package with a
   camera profile per body and build (its README), the file the Mod Manager bundles.
 
@@ -174,8 +176,8 @@ def _repo(path: str, commit: str = REPO_COMMIT) -> dict[str, str]:
 
 
 def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str],
-         note: str | None = None):
-    return {
+         note: str | None = None, warning: str | None = None):
+    pin = {
         "filename": filename,
         "size": size,
         "sha256": sha256,
@@ -184,6 +186,11 @@ def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str,
         "source": source,
         "note": note,
     }
+    # Only for a file whose risk differs from the catalog's per-mod warning: it replaces
+    # that warning for this build (phone_mods.json "warning" on the file).
+    if warning is not None:
+        pin["warning"] = warning
+    return pin
 
 
 def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None,
@@ -382,23 +389,50 @@ NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
     ("ilce_6400a", ""): {},
 }
 
-# Catalog id -> why the phone leaves it to the computer, on every target, though files
-# are published (controller ruling of 30/11; the owner can reverse it). Arrivederci (v5,
-# 129,444 bytes in release mlv2-layout-build-5 and in mods/ilce_6400a/) can leave its
-# colour matrix saved in Backup.bin, while a phone install must stay RAM-only and be undone
-# by a restart. No other mod of either catalog writes Backup.bin.
+# Catalog id -> why the phone leaves it to the computer on every target and build, though
+# files are published. Empty since Arrivederci has a phone file for build 8.2.5.7; the
+# per-build refusals are in NOT_PUBLISHED.
+COMPUTER_ONLY: dict[str, str] = {}
+
+# Arrivederci v5 (129,444 bytes in release mlv2-layout-build-5, and its port in
+# mods/ilce_6400a/) can leave its colour matrix saved in Backup.bin, while a phone install
+# must stay RAM-only and be undone by a restart (controller ruling of 30/11): computer only
+# on 8.2.6.0 and on the ILCE-6400A. No other mod of either catalog writes Backup.bin.
 ARRIVEDERCI_V5 = {
     "filename": "Arrivederci.mod",
     "size": 129_444,
     "sha256": "46c41981e7b37231a6cadb0d033f514c5b05a17ecb38c85f68d909d64a0b64b7",
     "source": _release("Arrivederci.mod"),
 }
-COMPUTER_ONLY: dict[str, str] = {
-    "arrivederci": (
-        "Computer only for now: Arrivederci can leave its colour matrix saved in the "
-        "camera's settings (Backup.bin), and a phone install must be undone by a restart."
+ARRIVEDERCI_COMPUTER_ONLY = (
+    "Computer only for now: Arrivederci can leave its colour matrix saved in the "
+    "camera's settings (Backup.bin), and a phone install must be undone by a restart."
+)
+NOT_PUBLISHED[("ilce_6400", BUILD_8260)]["arrivederci"] = ARRIVEDERCI_COMPUTER_ONLY
+NOT_PUBLISHED[("ilce_6400a", "")]["arrivederci"] = ARRIVEDERCI_COMPUTER_ONLY
+
+# Arrivederci for build 8.2.5.7: the tone curve only (EC record 31), no colour matrix, no
+# sabin mounts, no CC tuning or RefAdr write, so a restart undoes it (mods/ilce_6400_8257/).
+# Commit that added the file (branch feat/arrivederci-8257; update it if that branch is rebased).
+# The catalog's Arrivederci warning (catalog.py) is about the colour matrix saved in Backup.bin;
+# it stays for 8.2.6.0 and the ILCE-6400A. This file writes no matrix, so its own warning says so.
+ARRI_8257_WARNING = (
+    f"Tone curve only on {BUILD_8257}: no colour matrix, nothing is saved at power-off, and a restart "
+    "returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+)
+ARRI_8257_COMMIT = "fa9f5cc734aca3a97f1234f50a12d762bca55ff3"
+PINS[("ilce_6400", BUILD_8257)]["arrivederci"] = _pin(
+    "Arrivederci.mod", 1_692, "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13", 2,
+    f"{BUILD_8257} tone curve only, repository {ARRI_8257_COMMIT[:8]}",
+    _repo("mods/ilce_6400_8257/Arrivederci.mod", ARRI_8257_COMMIT),
+    note=(
+        f"Tone curve only on {BUILD_8257}: no colour matrix, so nothing is saved in Backup.bin and a "
+        "restart undoes it. Built with mods/arri_isp/arrivederci/build_v3_wsl.sh --target "
+        f"ilce_6400_8257, checked offline in Unicorn and in the {BUILD_8257} emulator (ON, OFF, ON). "
+        "Not run on a camera yet."
     ),
-}
+    warning=ARRI_8257_WARNING,
+)
 
 _PACKAGE = "_phone_mods_source"
 
@@ -491,6 +525,7 @@ def build_manifest() -> dict[str, object]:
                         "source": pin["source"],
                         "note": pin["note"],
                         "reason": None,
+                        **({"warning": pin["warning"]} if "warning" in pin else {}),
                     })
                 else:
                     files.append({"build": build, "available": False, "reason": NOT_PUBLISHED[(target_id, build)][spec.id]})
@@ -543,7 +578,9 @@ def catalog_view(manifest: dict[str, object], target_id: str, build: str | None)
         else:
             reason = f and f["reason"]
         out.append({
-            **{k: m[k] for k in ("id", "filename", "title", "exclusive_group", "requires_ack", "warning")},
+            **{k: m[k] for k in ("id", "filename", "title", "exclusive_group", "requires_ack")},
+            # A file's own warning replaces the catalog's for that build.
+            "warning": (f.get("warning") if available else None) or m["warning"],
             "available": available,
             "reason": reason,
             "asset": f["asset"] if available else None,

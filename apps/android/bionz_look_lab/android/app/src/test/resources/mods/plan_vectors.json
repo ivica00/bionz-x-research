@@ -26,11 +26,13 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
-     "available": false,
-     "unavailable_reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
-     "path": null,
-     "smod": null
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+     "smod": {
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     }
     },
     {
      "id": "rear_lcd_60fps",
@@ -151,11 +153,13 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
-     "available": false,
-     "unavailable_reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
-     "path": null,
-     "smod": null
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+     "smod": {
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     }
     },
     {
      "id": "rear_lcd_60fps",
@@ -304,11 +308,13 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
-     "available": false,
-     "unavailable_reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
-     "path": null,
-     "smod": null
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+     "smod": {
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     }
     },
     {
      "id": "rear_lcd_60fps",
@@ -556,7 +562,7 @@
      "requires_ack": true,
      "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
      "available": false,
-     "unavailable_reason": "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart.",
+     "unavailable_reason": "The camera's build was not read, or its fingerprint is not one of the builds the phone has files for: no file made for one build is sent (the phone never guesses).",
      "path": null,
      "smod": null
     },
@@ -894,14 +900,18 @@
    },
    "mac_plan": {
     "has_changes": true,
-    "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
-    ],
+    "blocking_errors": [],
     "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (Sensor Stage): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container). Test this stage before Full. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     },
      {
       "kind": "mod_warning",
       "title": "Open Gate 3:2 (Sensor Stage)",
@@ -917,6 +927,13 @@
       "filename": "MenuTouchFull.mod",
       "path": "mods/ilce_6400-8.2.5.7/MenuTouchFull.mod",
       "sha256": "6abfd294cbd72f36cfda4e6ad4e02ece3754886b145128f823e6593c0b796ad5"
+     },
+     {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "filename": "Arrivederci.mod",
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
      },
      {
       "id": "open_gate_sensor",
@@ -1011,15 +1028,29 @@
    },
    "mac_plan": {
     "has_changes": true,
-    "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+    "blocking_errors": [],
+    "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
-    "warnings": [],
-    "requires_confirmation": false,
-    "confirmation_items": [],
+    "requires_confirmation": true,
+    "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     }
+    ],
     "needs_debugger_bootstrap": false,
     "needs_runtime_sync": true,
-    "mods_to_add": [],
+    "mods_to_add": [
+     {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "filename": "Arrivederci.mod",
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     }
+    ],
     "mods_to_update": [],
     "mods_to_keep": [
      {
@@ -1116,23 +1147,32 @@
    },
    "mac_plan": {
     "has_changes": true,
-    "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+    "blocking_errors": [],
+    "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
-    "warnings": [],
-    "requires_confirmation": false,
-    "confirmation_items": [],
+    "requires_confirmation": true,
+    "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     }
+    ],
     "needs_debugger_bootstrap": false,
     "needs_runtime_sync": true,
     "mods_to_add": [],
-    "mods_to_update": [],
-    "mods_to_keep": [],
-    "mods_to_remove": [
+    "mods_to_update": [
      {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
       "filename": "Arrivederci.mod",
-      "remote_path": "/tmp_bt/mods/Arrivederci.mod"
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
      }
     ],
+    "mods_to_keep": [],
+    "mods_to_remove": [],
     "camera_model": "ILCE-6400",
     "camera_state": "debugger_ready"
    }
@@ -1172,25 +1212,35 @@
    },
    "mac_plan": {
     "has_changes": true,
-    "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+    "blocking_errors": [],
+    "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
-    "warnings": [],
-    "requires_confirmation": false,
-    "confirmation_items": [],
+    "requires_confirmation": true,
+    "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     }
+    ],
     "needs_debugger_bootstrap": false,
     "needs_runtime_sync": true,
     "mods_to_add": [],
-    "mods_to_update": [],
+    "mods_to_update": [
+     {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "filename": "Arrivederci.mod",
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     }
+    ],
     "mods_to_keep": [],
     "mods_to_remove": [
      {
       "filename": "MenuTouchFull.mod",
       "remote_path": "/tmp_bt/mods/MenuTouchFull.mod"
-     },
-     {
-      "filename": "Arrivederci.mod",
-      "remote_path": "/tmp_bt/mods/Arrivederci.mod"
      }
     ],
     "camera_model": "ILCE-6400",
@@ -1603,13 +1653,19 @@
    "mac_plan": {
     "has_changes": true,
     "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
+     "Too many runtime mods enabled (3 > 2)."
     ],
     "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     },
      {
       "kind": "mod_warning",
       "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
@@ -1625,6 +1681,13 @@
       "filename": "MenuTouchFull.mod",
       "path": "mods/ilce_6400-8.2.5.7/MenuTouchFull.mod",
       "sha256": "6abfd294cbd72f36cfda4e6ad4e02ece3754886b145128f823e6593c0b796ad5"
+     },
+     {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "filename": "Arrivederci.mod",
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
      },
      {
       "id": "open_gate_32",
@@ -1666,14 +1729,18 @@
    },
    "mac_plan": {
     "has_changes": true,
-    "blocking_errors": [
-     "Computer only for now: Arrivederci can leave its colour matrix saved in the camera's settings (Backup.bin), and a phone install must be undone by a restart."
-    ],
+    "blocking_errors": [],
     "warnings": [
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
+     {
+      "kind": "mod_warning",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+     },
      {
       "kind": "mod_warning",
       "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
@@ -1683,6 +1750,13 @@
     "needs_debugger_bootstrap": false,
     "needs_runtime_sync": true,
     "mods_to_add": [
+     {
+      "id": "arrivederci",
+      "title": "Arrivederci (ARRI Classic Look)",
+      "filename": "Arrivederci.mod",
+      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
+      "sha256": "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"
+     },
      {
       "id": "open_gate_32",
       "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",

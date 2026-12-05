@@ -2684,6 +2684,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pour la vidéo en S-Log3. Coupez-le avant d\'éteindre, sinon ses couleurs restent enregistrées.';
 
   @override
+  String get modWarnArrivederciCurveOnly =>
+      'Pour la vidéo en S-Log3. Sur cette version de l\'appareil, il ne change que la courbe : pas de changement de couleurs, rien n\'est enregistré à l\'extinction, un redémarrage revient à l\'origine. Coupez-le avant de filmer normalement.';
+
+  @override
   String get modTitleRearLcd60fps => 'Écran arrière plus fluide';
 
   @override

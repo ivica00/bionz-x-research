@@ -4195,6 +4195,12 @@ abstract class AppLocalizations {
   /// **'For S-Log3 video. Switch it off before power-off, or its colors stay saved.'**
   String get modWarnArrivederci;
 
+  /// No description provided for @modWarnArrivederciCurveOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'For S-Log3 video. On this camera version it changes the tone curve only: no colour change, nothing saved at power-off, a restart returns to stock. Switch it off before filming normal footage.'**
+  String get modWarnArrivederciCurveOnly;
+
   /// No description provided for @modTitleRearLcd60fps.
   ///
   /// In en, this message translates to:

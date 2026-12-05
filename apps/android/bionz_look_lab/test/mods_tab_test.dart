@@ -320,12 +320,14 @@ void main() {
         _in('mod-rear_lcd_60fps', find.text('Tried on a real A6400')),
         findsOneWidget,
       );
+      // Arrivederci's 8.2.5.7 file: the tone curve only, emulator only.
+      expect(_key('phoneMod-arrivederci'), findsOneWidget);
+      expect(
+        _in('mod-arrivederci', find.text('Only tried in simulation')),
+        findsOneWidget,
+      );
       expect(find.text('Not yet for your A6400'), findsOneWidget);
       for (final (id, why) in [
-        (
-          'arrivederci',
-          'Keeps a setting after power-off: not on the phone yet.',
-        ),
         (
           'mods_tab_look',
           'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
@@ -607,8 +609,8 @@ void main() {
       expect(find.text('Pas encore pour votre A6400'), findsOneWidget);
       // Menu Touch Full, WiFiSync and Rear LCD 60fps.
       expect(find.text('Essayé sur un vrai A6400'), findsNWidgets(3));
-      // The two Open Gate steps.
-      expect(find.text('Essayé en simulation seulement'), findsNWidgets(2));
+      // The two Open Gate steps and Arrivederci (8.2.5.7, tone curve only).
+      expect(find.text('Essayé en simulation seulement'), findsNWidgets(3));
       expect(
         find.text(
           'Existe pour la version 8.2.6.0, pas encore pour votre '
@@ -616,11 +618,12 @@ void main() {
         ),
         findsOneWidget,
       );
+      // Arrivederci's 8.2.5.7 file is installable: no computer-only line.
       expect(
         find.text(
           'Garde un réglage après l\'extinction : pas encore sur le téléphone.',
         ),
-        findsOneWidget,
+        findsNothing,
       );
       expect(find.text("Installer 1 mod sur l'A6400"), findsOneWidget);
       expect(_barNote(tester), "Rien n'est écrit avant votre confirmation.");

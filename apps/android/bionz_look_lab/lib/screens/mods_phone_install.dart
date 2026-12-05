@@ -173,10 +173,13 @@ ModsErrorFacts _facts(
 /// The plain names an install shows: a catalog mod by its plain title, a
 /// file of the owner's by its file name.
 class _Names {
-  _Names(this.l, this.target);
+  _Names(this.l, this.target, [this.phone]);
 
   final AppLocalizations l;
   final ModsTarget? target;
+
+  /// The phone's files: a file's own warning replaces the catalog's.
+  final PhoneModsController? phone;
 
   CatalogMod? _byFile(String filename) {
     final lower = filename.toLowerCase();
@@ -199,7 +202,7 @@ class _Names {
   List<(String, String)> warnings(ModPlanPreview plan) => [
     for (final p in [...plan.add, ...plan.update, ...plan.keep])
       if (_byFile(p.filename) case final m? when m.warning != null)
-        (ofPlanned(p), l.modShortWarning(m)!),
+        (ofPlanned(p), l.modShortWarning(m, pin: phone?.pin(m.id))!),
   ];
 }
 
@@ -267,7 +270,7 @@ class _Refusal extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final codes = plan.blockers.isEmpty ? ['nothing_to_do'] : plan.blockerCodes;
-    final facts = _facts(controller, plan, names: _Names(l, controller.target));
+    final facts = _facts(controller, plan, names: _Names(l, controller.target, controller.phoneMods));
     final reasons = {for (final c in codes) l.modsErrorText(c, facts)};
     final detect = controller.status?.usb?.detect;
     String read(String key) {
@@ -434,7 +437,7 @@ class _BeforeInstallState extends State<_BeforeInstall> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = widget.plan;
-    final names = _Names(l, widget.controller.target);
+    final names = _Names(l, widget.controller.target, widget.controller.phoneMods);
     final needsAck = p.requiresConfirmation;
     final warnings = names.warnings(p);
     Widget list(String title, List<String> items) => Padding(
@@ -584,7 +587,7 @@ class _Confirm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final names = _Names(l, controller.target);
+    final names = _Names(l, controller.target, controller.phoneMods);
     final warned = [for (final (mod, _) in names.warnings(plan)) mod];
     return AlertDialog(
       title: Text(l.installConfirmTitle),
@@ -683,7 +686,7 @@ class _Progress extends StatelessWidget {
     final l = context.l10n;
     final p = phone.progress ?? const ModInstallProgress(step: 'scan');
     final upload = p.total > 0;
-    final names = _Names(l, controller.target);
+    final names = _Names(l, controller.target, controller.phoneMods);
     String uploading() {
       final file = (p.path ?? '').split('/').last;
       final bare = file.replaceAll(RegExp(r'^\.|\.part$|\.tmp$'), '');
@@ -742,7 +745,7 @@ class _Progress extends StatelessWidget {
     final log = [...r.logs, if (r.logs.isNotEmpty) '', ...r.log].join('\n');
     final plan = phone.installedPlan ?? const ModPlanPreview();
     final outcomes = modOutcomes(r, plan);
-    final names = _Names(l, controller.target);
+    final names = _Names(l, controller.target, controller.phoneMods);
     final warnings = r.success
         ? names.warnings(plan)
         : const <(String, String)>[];

@@ -862,6 +862,7 @@
   "modTitleArrivederci": "ARRI look for S-Log3 video",
   "modPlainArrivederci": "ARRI's classic film colors and curve for your S-Log3 video.",
   "modWarnArrivederci": "For S-Log3 video. Switch it off before power-off, or its colors stay saved.",
+  "modWarnArrivederciCurveOnly": "For S-Log3 video. On this camera version it changes the tone curve only: no colour change, nothing saved at power-off, a restart returns to stock. Switch it off before filming normal footage.",
   "modTitleRearLcd60fps": "Smoother rear screen",
   "modPlainRearLcd60fps": "The rear screen at 60 fps instead of 30.",
   "modTitleModsTabLook": "Mods tab icon",

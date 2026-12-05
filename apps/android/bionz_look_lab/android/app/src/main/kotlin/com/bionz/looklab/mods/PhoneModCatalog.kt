@@ -142,7 +142,8 @@ class PhoneModTarget(
     val assetDir: String,
     private val entries: List<Entry>,
 ) {
-    class File(val build: String, val artifact: Artifact?, val reason: String?)
+    /** [warning]: the file's own warning, replacing the catalog's for this build (phone_mods.json). */
+    class File(val build: String, val artifact: Artifact?, val reason: String?, val warning: String? = null)
 
     class Entry(
         val id: String,
@@ -187,7 +188,7 @@ class PhoneModTarget(
                     title = e.title,
                     exclusiveGroup = e.exclusiveGroup,
                     requiresAck = e.requiresAck,
-                    warning = e.warning,
+                    warning = (if (artifact != null) file?.warning else null) ?: e.warning,
                     available = artifact != null,
                     artifact = artifact,
                     reason = e.computerOnlyReason
@@ -251,6 +252,7 @@ class PhoneModLibrary(val targets: List<PhoneModTarget>) {
                                 null
                             },
                             reason = s(f, "reason"),
+                            warning = s(f, "warning"),
                         )
                     }
                     PhoneModTarget.Entry(

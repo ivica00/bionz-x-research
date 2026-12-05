@@ -2634,6 +2634,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'For S-Log3 video. Switch it off before power-off, or its colors stay saved.';
 
   @override
+  String get modWarnArrivederciCurveOnly =>
+      'For S-Log3 video. On this camera version it changes the tone curve only: no colour change, nothing saved at power-off, a restart returns to stock. Switch it off before filming normal footage.';
+
+  @override
   String get modTitleRearLcd60fps => 'Smoother rear screen';
 
   @override

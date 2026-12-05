@@ -57,9 +57,17 @@ class PhoneModCatalogTest {
             catalog.mods.map { it.id },
         )
         assertEquals(
-            setOf("menu_touch_full", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32", "wifisync"),
+            setOf("menu_touch_full", "arrivederci", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32", "wifisync"),
             catalog.mods.filter { it.available }.map { it.id }.toSet(),
         )
+        // Arrivederci on 8.2.5.7: the tone curve only, no colour matrix (nothing saved in Backup.bin).
+        assertEquals(
+            Artifact("ilce_6400-8.2.5.7/Arrivederci.mod", 1692, "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"),
+            catalog.byId("arrivederci")!!.artifact,
+        )
+        // Its own warning replaces the catalog's colour-matrix one for this build.
+        assertTrue(catalog.byId("arrivederci")!!.warning!!.startsWith("Tone curve only on 8.2.5.7"))
+        assertTrue(catalog.byId("arrivederci")!!.requiresAck)
         // RearLcd60fps: the 8.2.6.0 file, its hook and calls checked on 8.2.5.7 (same offsets and code).
         assertEquals(
             Artifact("ilce_6400-8.2.5.7/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
@@ -71,8 +79,7 @@ class PhoneModCatalogTest {
         assertEquals(ReleaseBuild5.TOUCH_MOD.size to ReleaseBuild5.TOUCH_MOD.sha256, touch.size to touch.sha256)
         for (m in catalog.mods.filter { !it.available }) {
             assertNull(m.artifact)
-            val waitsForALoader = m.id in setOf("mods_tab_look", "film_simulations", "film_post")
-            assertTrue(m.id, waitsForALoader || m.reason!!.startsWith("Computer only for now"))
+            assertTrue(m.id, m.id in setOf("mods_tab_look", "film_simulations", "film_post"))
         }
         // FilmSimulations and FilmPost keep their hooks in a per-build table the release core cannot read.
         for (id in listOf("film_simulations", "film_post")) {
@@ -80,8 +87,6 @@ class PhoneModCatalogTest {
         }
         // ModsTabLook's 8.2.5.7 port waits for a Mod Loader release that looks for its hook there.
         assertTrue(catalog.byId("mods_tab_look")!!.reason!!.contains("looks for its hook at the 8.2.6.0 address only"))
-        // Controller ruling: Arrivederci stays on the computer (it can leave a colour matrix in Backup.bin).
-        assertTrue(catalog.byId("arrivederci")!!.reason!!.startsWith("Computer only for now"))
         assertEquals("ILCE-6400 firmware 2.00, build 8.2.5.7", catalog.cameraWords)
     }
 
@@ -97,7 +102,10 @@ class PhoneModCatalogTest {
             Artifact("ilce_6400-8.2.6.0/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
             c.byId("rear_lcd_60fps")!!.artifact,
         )
+        // The 8.2.6.0 Arrivederci keeps its colour matrix (saved in Backup.bin): computer only.
         assertFalse(c.byId("arrivederci")!!.available)
+        assertTrue(c.byId("arrivederci")!!.reason!!.startsWith("Computer only for now"))
+        assertTrue(c.byId("arrivederci")!!.warning!!.contains("Backup.bin"))
         assertEquals(
             Artifact("ilce_6400-8.2.6.0/ModsTabLook.mod", 2000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"),
             c.byId("mods_tab_look")!!.artifact,
@@ -124,7 +132,7 @@ class PhoneModCatalogTest {
             val c = a6400.catalog(unknown)
             assertNull(c.build)
             assertTrue(c.mods.none { it.available })
-            for (m in c.mods.filter { it.id != "arrivederci" }) assertEquals(PhoneModCatalog.UNKNOWN_BUILD, m.reason)
+            for (m in c.mods) assertEquals(PhoneModCatalog.UNKNOWN_BUILD, m.reason)
             assertEquals("ILCE-6400 firmware 2.00 (build not read)", c.cameraWords)
         }
         // The 6400A has one build: its files follow the Mac, whatever is passed.

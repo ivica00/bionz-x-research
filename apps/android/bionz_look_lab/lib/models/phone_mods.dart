@@ -58,6 +58,7 @@ class PhoneModPin {
     this.note,
     this.source,
     this.reason,
+    this.warning,
     this.computerOnly = false,
   });
 
@@ -80,6 +81,10 @@ class PhoneModPin {
 
   /// Why not, when not [available].
   final String? reason;
+
+  /// The file's own warning, replacing the catalog's for this build (the
+  /// 8.2.5.7 Arrivederci: tone curve only, nothing saved at power-off).
+  final String? warning;
 }
 
 /// One build's file of a catalog mod, or why there is none.
@@ -94,6 +99,7 @@ class PhoneModFile {
     this.note,
     this.source,
     this.reason,
+    this.warning,
   });
 
   final String build;
@@ -105,6 +111,7 @@ class PhoneModFile {
   final String? note;
   final ModSource? source;
   final String? reason;
+  final String? warning;
 
   factory PhoneModFile.fromMap(Map<String, dynamic> m) => PhoneModFile(
     build: m['build'] as String? ?? '',
@@ -118,6 +125,7 @@ class PhoneModFile {
         ? ModSource.fromMap((m['source'] as Map).cast<String, dynamic>())
         : null,
     reason: m['reason'] as String?,
+    warning: m['warning'] as String?,
   );
 }
 
@@ -226,6 +234,7 @@ class PhoneModsTarget {
       note: f?.note,
       source: f?.source,
       reason: f?.reason,
+      warning: f?.available == true ? f?.warning : null,
     );
   }
 
