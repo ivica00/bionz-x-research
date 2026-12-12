@@ -5988,6 +5988,24 @@
       ],
       "inactive_claims": []
     },
+    "mod.a5000-mods-menu": {
+      "area": "mods",
+      "name": "ILCE-5000 Mods menu rows (Application tab)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "mods/a5000/mods_menu",
+        "ILCE-5000",
+        "a5000",
+        "viewUnified2 +0x414f70",
+        "viewUnified2 +0x4823ec"
+      ],
+      "anchor": "mods.md#mod-a5000-mods-menu",
+      "active_claims": [
+        "C9383"
+      ],
+      "inactive_claims": []
+    },
     "mod.a6000-photonbin": {
       "area": "mods",
       "name": "PhotonBin 6MP for the ILCE-6000",
@@ -60561,6 +60579,13 @@
       {
         "area": "mods",
         "kind": "claim",
+        "id": "C9383",
+        "file": "external-a5000-mods/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
         "id": "C33",
         "file": "external-a6000-mods/README.md",
         "status": "verified-physical"
@@ -70176,6 +70201,9 @@
     ],
     "cross_model/uvc-modules.tsv": [
       "platform-multidevice"
+    ],
+    "external-a5000-mods/README.md": [
+      "mods"
     ],
     "external-a5100-kernel-bringup/README.md": [
       "a6000-emulator"

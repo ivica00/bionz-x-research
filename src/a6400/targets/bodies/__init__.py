@@ -1,4 +1,5 @@
 """Per-body Sony BIONZ X (``CXD90045``) target definitions."""
+from src.a6400.targets.bodies.ilce_5000 import ILCE_5000
 from src.a6400.targets.bodies.ilce_6000 import ILCE_6000
 from src.a6400.targets.bodies.ilce_6100 import ILCE_6100
 from src.a6400.targets.bodies.ilce_6400 import ILCE_6400
@@ -10,6 +11,7 @@ from src.a6400.targets.bodies.ilce_7rm4a import ILCE_7RM4A
 from src.a6400.targets.bodies.zv_e10 import ZV_E10
 
 __all__ = [
+    "ILCE_5000",
     "ILCE_6000",
     "ILCE_6100",
     "ILCE_6400",

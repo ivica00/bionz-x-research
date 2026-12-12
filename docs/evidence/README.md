@@ -27,6 +27,10 @@ snapshot or its recorded test count.
   Classic Chrome in the ISP gamma/matrix) and PhotonBin 6MP (RAW binning hook in libmpr
   `dcf_Lib::WriteRawFile`) were verified in the `sony-a6000` emulator and on one physical body.
   LogC3 and PhotonBin output were checked on the camera; no CXD90045 claim.
+- [ILCE-5000 Mods menu receipt, 2026-12-12](external-a5000-mods/README.md):
+  RAM-only rows on the ILCE-5000 1.10 Application tab, the a6000 Mods menu method ported to the
+  a5000 (vtable address point, node and property ids differ). Emulator only (`sony-a5000`): rows,
+  option popups, 40 rows on 7 pages, revert. No camera, no CXD90045 claim.
 - [ILCE-6400 retail FW 2.00 Open Gate receipt, 2026-11-28](external-open-gate-retail-200/README.md):
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on

@@ -6,7 +6,7 @@
 area = "mods"
 title = "Mod Loader and firmware mods"
 scope = """
-Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf."""
+Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), the external ILCE-5000 Mods menu rows (emulator only), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf."""
 evidence_span = "see record index"
 reviewed = "2026-12-07"
 records = [
@@ -58,6 +58,7 @@ records = [
   "external-slog3-ext-retail-200/*",
   "external-wifisync-retail-200/*",
   "external-a6000-mods/*",
+  "external-a5000-mods/*",
   "external-ram-app-runtime-retail-200/*",
   "E2766",
   "E2768",
@@ -233,6 +234,14 @@ aliases = ["mods/a6000/mods_menu", "mm_install.py", "Look", "LogC3", "Classic Ch
 summary = "RAM-only rows on the ILCE-6000 3.21 Setup page 6: a viewUnified2 CmnViewProcessDataMgr vtable hook serves private ProcIds 0xF0-0xF2; Look writes the a6000 look kit's ISP gamma SRAM / colour matrix (Off, LogC3, S-Log2, Black & White, Classic Chrome)."
 
 [[entity]]
+id = "mod.a5000-mods-menu"
+kind = "module"
+name = "ILCE-5000 Mods menu rows (Application tab)"
+aliases = ["mods/a5000/mods_menu", "ILCE-5000", "a5000", "viewUnified2 +0x414f70", "viewUnified2 +0x4823ec"]
+related = ["mod.a6000-mods-menu"]
+summary = "RAM-only rows on the ILCE-5000 1.10 Application tab: the a6000 Mods menu method with the a5000 CmnViewProcessDataMgr vtable (address point viewUnified2+0x414f70), property ids one lower than on the a6000, and new pages appended to the tab node. Rows keep their own value. Emulator only."
+
+[[entity]]
 id = "mod.a6000-photonbin"
 kind = "module"
 name = "PhotonBin 6MP for the ILCE-6000"
@@ -381,6 +390,13 @@ entities = ["mod.a6000-mods-menu"]
 status = "verified-physical"
 text = "On one physical ILCE-6000 3.21 (OpenMemories-Tweak telnet + adb, RAM-only), the Mods menu installer's read-only probe matched the emulator and the installer wrote and read back every region; PerfFix, Look and PhotonBin 6MP rows appeared on Setup page 6, and the PerfFix test row toggled without problems. Look > LogC3 flattened the live view; the handler saved the stock (Standard) matrix [1292,-180,-88,-44,1340,-272,-24,-108,1156] and wrote [801,239,-16,9,1037,-22,-4,106,922], the AWG3 matrix the a6000 look kit applied by hand, with err 0 and both av-cam writers frozen. In the sony-a6000 emulator every option and transition read back as expected and Off restored all 96 stock gamma words and both writers. S-Log2, Black & White and Classic Chrome were not checked in camera JPEGs."
 evidence = ["doc:external-a6000-mods/README.md"]
+
+[[claim]]
+id = "C9383"
+entities = ["mod.a5000-mods-menu"]
+status = "verified-offline"
+text = "In the sony-a5000 QEMU machine (ILCE-5000 1.10, Korean UI, no camera), the a5000 Mods menu installer wrote and read back every region; two demo rows appeared on the Application tab under the stock rows, their option popups opened (On/Off from the stock SetupDemoMode props, and an own Off/Alpha/Beta list) and the chosen values showed on the rows and in the state block. With 40 rows the tab showed 7 pages and a row on page 7 changed. Revert restored every pointer region and MENU opened afterwards; im.elf kept its pid. The CmnViewProcessDataMgr slots are at the a6000 offsets from address point viewUnified2+0x414f70; row and option property ids are one lower than on the a6000 (0xA, 0xB, 0xD, 0xE, 0xF)."
+evidence = ["doc:external-a5000-mods/README.md"]
 
 [[claim]]
 id = "C33"

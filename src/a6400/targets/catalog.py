@@ -7,6 +7,7 @@ registered here in ``DEFAULT_REGISTRY``. Every claim is tied to an
 from __future__ import annotations
 
 from src.a6400.targets.bodies import (
+    ILCE_5000,
     ILCE_6000,
     ILCE_6100,
     ILCE_6400,
@@ -23,12 +24,13 @@ DEFAULT_REGISTRY = TargetRegistry(
     (ILCE_6400, ILCE_6400A, ZV_E10, ILCE_6100, ILCE_6600, ILCE_7C, ILCE_7M3, ILCE_7RM4A)
 )
 
-#: ILCE-6000 (CXD90014). Kept apart so CXD90045 runners never see it.
-CXD90014_REGISTRY = TargetRegistry((ILCE_6000,), soc=SOC_CXD90014)
+#: ILCE-6000 and ILCE-5000 (CXD90014). Kept apart so CXD90045 runners never see them.
+CXD90014_REGISTRY = TargetRegistry((ILCE_6000, ILCE_5000), soc=SOC_CXD90014)
 
 __all__ = [
     "CXD90014_REGISTRY",
     "DEFAULT_REGISTRY",
+    "ILCE_5000",
     "ILCE_6000",
     "ILCE_6100",
     "ILCE_6400",

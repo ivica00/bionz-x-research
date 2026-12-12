@@ -12,6 +12,7 @@ from src.a6400.execution.zve10_uvc_enablement import ZVE10_UVC_COMPONENTS
 from src.a6400.targets import (
     CXD90014_REGISTRY,
     DEFAULT_REGISTRY,
+    ILCE_5000,
     ILCE_6000,
     PID_TIER_OBSERVED,
     PID_TIER_PROJECT_AUTHORED,
@@ -304,9 +305,10 @@ class TestCxd90014Registry(unittest.TestCase):
     """ILCE-6000 (CXD90014) is accepted, but only in its own registry."""
 
     def test_ilce_6000_is_only_in_the_cxd90014_registry(self):
-        self.assertEqual(CXD90014_REGISTRY.ids(), ("ilce_6000",))
+        self.assertEqual(CXD90014_REGISTRY.ids(), ("ilce_5000", "ilce_6000"))
         self.assertEqual(CXD90014_REGISTRY.soc, SOC_CXD90014)
         self.assertNotIn("ilce_6000", profile_ids())
+        self.assertNotIn("ilce_5000", profile_ids())
         self.assertEqual(DEFAULT_REGISTRY.soc, SOC_BIONZ_X)
 
     def test_a_cxd90045_registry_rejects_a_cxd90014_body(self):
@@ -332,6 +334,21 @@ class TestCxd90014Registry(unittest.TestCase):
         self.assertIn("crypterName: CXD90014", record)
         self.assertIn("3.0.27_nl-rt106", record)
         self.assertTrue(ILCE_6000.boundaries)
+
+    def test_ilce_5000_is_a_sourced_reference_profile(self):
+        self.assertEqual(ILCE_5000.status, STATUS_REFERENCE)
+        self.assertEqual(ILCE_5000.soc, SOC_CXD90014)
+        self.assertEqual(set(ILCE_5000.claims()), {"firmware_version", "kernel_version"})
+        self.assertEqual(ILCE_5000.firmware_version, "1.10")
+        self.assertEqual(ILCE_5000.kallsyms, {})
+        self.assertIsNone(ILCE_5000.usb)
+        for claim, refs in ILCE_5000.sources.items():
+            for ref in refs:
+                self.assertTrue((ROOT / ref.path).is_file(), f"{claim}: {ref.path}")
+        record = (ROOT / "docs/evidence/external-a5000-mods/README.md").read_text(encoding="utf-8")
+        self.assertIn("crypterName: CXD90014", record)
+        self.assertIn("3.0.27_nl-rt106", record)
+        self.assertTrue(ILCE_5000.boundaries)
 
 
 class TestIlce7cUsbIdentity(unittest.TestCase):
